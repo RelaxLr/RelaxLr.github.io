@@ -18,18 +18,23 @@
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
   body { background-color: var(--bg-main); color: var(--text-main); height: 100vh; display: flex; align-items: center; justify-content: center; }
   
-  /* Вход */
+  /* Вход / Регистрация */
   .auth-box { background: var(--bg-card); border: 1px solid var(--border); padding: 40px; border-radius: 16px; width: 100%; max-width: 400px; }
   .auth-box h2 { text-align: center; margin-bottom: 24px; }
   .input-group { margin-bottom: 16px; }
   .input-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
   .input-group input { width: 100%; padding: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; }
   .input-group input:focus { border-color: var(--mint); }
-  .btn { width: 100%; padding: 14px; background: var(--mint); color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+  .btn { width: 100%; padding: 14px; background: var(--mint); color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; }
   .btn:hover { background: #2dd4bf; }
+  
+  /* Переключатель Вход/Регистрация */
+  .auth-switch { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
+  .auth-switch span { color: var(--mint); cursor: pointer; font-weight: 600; text-decoration: underline; }
+  
   .error-msg { color: var(--danger); font-size: 13px; margin-top: 10px; text-align: center; display: none; }
 
-  /* Интерфейс */
+  /* Интерфейс сайта */
   .app-container { display: none; width: 100%; max-width: 1000px; height: 85vh; gap: 20px; }
   .sidebar { width: 250px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
   .user-info { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
@@ -63,39 +68,40 @@
 </head>
 <body>
 
-  <!-- ОКНО ВХОДА -->
+  <!-- ОКНО АВТОРИЗАЦИИ -->
   <div class="auth-box" id="auth-screen">
-    <h2>Вход в Relax</h2>
+    <h2 id="auth-title">Вход в Relax</h2>
     <div class="input-group">
       <label>Логин (только англ.)</label>
-      <input type="text" id="login-input" placeholder="cat0687">
+      <input type="text" id="login-input" placeholder="nickname">
     </div>
     <div class="input-group">
       <label>Пароль (мин. 6 символов)</label>
       <input type="password" id="password-input" placeholder="••••••••">
     </div>
-    <button class="btn" onclick="login()">Войти</button>
+    <button class="btn" onclick="handleAuth()" id="auth-btn">Войти</button>
+    
+    <div class="auth-switch">
+      <span id="switch-text">Нет аккаунта?</span> 
+      <span onclick="toggleAuthMode()" id="switch-action" style="text-decoration: none;">Зарегистрироваться</span>
+    </div>
+    
     <div class="error-msg" id="auth-error"></div>
   </div>
 
-  <!-- ИНТЕРФЕЙС -->
+  <!-- ИНТЕРФЕЙС САЙТА -->
   <div class="app-container" id="app-screen">
-    
-    <!-- Меню -->
     <div class="sidebar">
       <div class="user-info">
         <h3 id="display-username">User</h3>
         <span>Игрок</span>
+        <button onclick="logout()" style="margin-top: 10px; background: none; border: none; color: var(--danger); cursor: pointer; font-size: 12px;">Выйти</button>
       </div>
       <button class="nav-btn active" onclick="switchTab('suggest')" id="nav-suggest">💡 Предложить идею</button>
-      <!-- Кнопка админки (видна только тебе) -->
       <button class="nav-btn hidden" id="admin-nav-btn" onclick="switchTab('admin')" style="margin-top: auto; color: var(--danger);">👑 Идеи игроков</button>
     </div>
 
-    <!-- Контент -->
     <div class="main-area">
-      
-      <!-- Вкладка: Предложить идею -->
       <div id="tab-suggest" style="display: block;">
         <h2 style="margin-bottom: 10px;">Что добавить в лаунчер?</h2>
         <p style="color: var(--text-muted); margin-bottom: 30px;">Напиши свою идею. Ты можешь отправить не более 5 идей.</p>
@@ -109,26 +115,19 @@
         </div>
       </div>
 
-      <!-- Вкладка: Админ-панель (Идеи) -->
       <div id="tab-admin" class="admin-panel">
         <h2>Идеи от игроков</h2>
         <p style="color: var(--text-muted);">Нажми «Очистить», чтобы удалить идею из базы.</p>
-        
-        <div class="admin-list" id="admin-ideas-list">
-          <!-- Сюда грузятся идеи -->
-        </div>
+        <div class="admin-list" id="admin-ideas-list"></div>
       </div>
-
     </div>
   </div>
 
-  <!-- СКРИПТ FIREBASE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, addDoc, query, where, onSnapshot, doc, setDoc, getDoc, serverTimestamp, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ТВОИ КЛЮЧИ
     const firebaseConfig = {
       apiKey: "AIzaSyAbfmuH9BkF7j49J6CDd1tMIcmRFDWcRW4",
       authDomain: "relaxlauncher.firebaseapp.com",
@@ -147,35 +146,20 @@
     let currentUserLogin = null;
     let currentUserId = null;
     let isAdmin = false;
+    let isLoginMode = true; // true = вход, false = регистрация
 
-    // Проверка входа
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        currentUserId = user.uid;
-        const userDoc = await getDoc(doc(db, "users", user.uid));
-        
-        if (userDoc.exists()) {
-          currentUserLogin = userDoc.data().login;
-          isAdmin = (currentUserLogin === ADMIN_LOGIN);
-          
-          document.getElementById('auth-screen').style.display = 'none';
-          document.getElementById('app-screen').style.display = 'flex';
-          document.getElementById('display-username').textContent = currentUserLogin;
-          
-          if (isAdmin) {
-            document.getElementById('admin-nav-btn').classList.remove('hidden');
-          }
-          
-          checkUserLimit(); // Проверяем сколько идей осталось
-        }
-      } else {
-        document.getElementById('auth-screen').style.display = 'block';
-        document.getElementById('app-screen').style.display = 'none';
-      }
-    });
+    // Переключение режима Вход / Регистрация
+    window.toggleAuthMode = function() {
+      isLoginMode = !isLoginMode;
+      document.getElementById('auth-title').textContent = isLoginMode ? 'Вход в Relax' : 'Регистрация в Relax';
+      document.getElementById('auth-btn').textContent = isLoginMode ? 'Войти' : 'Создать аккаунт';
+      document.getElementById('switch-text').textContent = isLoginMode ? 'Нет аккаунта?' : 'Уже есть аккаунт?';
+      document.getElementById('switch-action').textContent = isLoginMode ? 'Зарегистрироваться' : 'Войти';
+      document.getElementById('auth-error').style.display = 'none';
+    };
 
-    // Вход / Регистрация
-    window.login = async function() {
+    // Обработка нажатия на кнопку
+    window.handleAuth = async function() {
       const loginVal = document.getElementById('login-input').value.trim();
       const passVal = document.getElementById('password-input').value;
       const errorMsg = document.getElementById('auth-error');
@@ -195,30 +179,67 @@
       const email = `${loginVal.toLowerCase()}@relax.local`;
 
       try {
-        await signInWithEmailAndPassword(auth, email, passVal);
+        if (isLoginMode) {
+          // ВХОД
+          await signInWithEmailAndPassword(auth, email, passVal);
+        } else {
+          // РЕГИСТРАЦИЯ
+          const userCredential = await createUserWithEmailAndPassword(auth, email, passVal);
+          await setDoc(doc(db, "users", userCredential.user.uid), {
+            login: loginVal,
+            createdAt: serverTimestamp()
+          });
+        }
       } catch (error) {
-        if (error.code === 'auth/user-not-found') {
-          try {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, passVal);
-            await setDoc(doc(db, "users", userCredential.user.uid), {
-              login: loginVal,
-              createdAt: serverTimestamp()
-            });
-          } catch (regError) {
-            errorMsg.textContent = 'Ошибка: ' + regError.message;
-            errorMsg.style.display = 'block';
-          }
+        if (error.code === 'auth/email-already-in-use') {
+          errorMsg.textContent = 'Этот ник уже занят!';
         } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-          errorMsg.textContent = 'Неверный пароль';
-          errorMsg.style.display = 'block';
+          errorMsg.textContent = 'Неверный логин или пароль';
+        } else if (error.code === 'auth/user-not-found') {
+          errorMsg.textContent = 'Аккаунт не найден. Зарегистрируйтесь.';
         } else {
           errorMsg.textContent = 'Ошибка: ' + error.message;
-          errorMsg.style.display = 'block';
         }
+        errorMsg.style.display = 'block';
       }
     };
 
-    // Проверка лимита (5 идей)
+    // Выход
+    window.logout = function() {
+      signOut(auth);
+    };
+
+    // Проверка состояния входа
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        currentUserId = user.uid;
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        
+        if (userDoc.exists()) {
+          currentUserLogin = userDoc.data().login;
+          isAdmin = (currentUserLogin === ADMIN_LOGIN);
+          
+          document.getElementById('auth-screen').style.display = 'none';
+          document.getElementById('app-screen').style.display = 'flex';
+          document.getElementById('display-username').textContent = currentUserLogin;
+          
+          if (isAdmin) {
+            document.getElementById('admin-nav-btn').classList.remove('hidden');
+          } else {
+            document.getElementById('admin-nav-btn').classList.add('hidden');
+          }
+          
+          checkUserLimit();
+        }
+      } else {
+        document.getElementById('auth-screen').style.display = 'block';
+        document.getElementById('app-screen').style.display = 'none';
+        // Сброс полей при выходе
+        document.getElementById('password-input').value = '';
+      }
+    });
+
+    // Проверка лимита
     async function checkUserLimit() {
       if (!currentUserLogin) return;
       
@@ -229,11 +250,17 @@
       
       document.getElementById('ideas-left').textContent = left > 0 ? left : 0;
       
+      const btn = document.querySelector('#tab-suggest .btn');
       if (left <= 0) {
         document.getElementById('suggest-input').disabled = true;
-        document.querySelector('#tab-suggest .btn').disabled = true;
-        document.querySelector('#tab-suggest .btn').style.opacity = '0.5';
-        document.querySelector('#tab-suggest .btn').textContent = 'Лимит исчерпан';
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.textContent = 'Лимит исчерпан';
+      } else {
+        document.getElementById('suggest-input').disabled = false;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.textContent = 'Отправить идею';
       }
     }
 
@@ -252,13 +279,13 @@
         
         document.getElementById('suggest-input').value = '';
         alert('Идея отправлена! Спасибо.');
-        checkUserLimit(); // Обновляем счетчик
+        checkUserLimit();
       } catch (e) {
         alert('Ошибка отправки: ' + e.message);
       }
     };
 
-    // Переключение вкладок
+    // Вкладки
     window.switchTab = function(tab) {
       document.getElementById('tab-suggest').style.display = 'none';
       document.getElementById('tab-admin').style.display = 'none';
@@ -276,7 +303,7 @@
       }
     };
 
-    // Загрузка идей для админа
+    // Админка
     function loadAdminIdeas() {
       const list = document.getElementById('admin-ideas-list');
       list.innerHTML = 'Загрузка...';
@@ -305,7 +332,6 @@
       });
     }
 
-    // Удаление идеи
     window.deleteIdea = async function(docId) {
       if (!confirm('Удалить эту идею?')) return;
       try {
