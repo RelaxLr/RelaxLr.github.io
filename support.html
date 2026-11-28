@@ -75,29 +75,21 @@
   .hidden { display: none !important; }
   .empty-text { color: var(--text-muted); text-align: center; margin-top: 20px; }
 
-  /* --- МОБИЛЬНАЯ ВЕРСИЯ (ИСПРАВЛЕНО) --- */
+  /* --- МОБИЛЬНАЯ ВЕРСИЯ --- */
   @media (max-width: 768px) {
     body { display: block; padding: 10px; }
-    
-    /* Принудительно ставим блочный режим, чтобы JS не ломал верстку */
-    .app-container { display: block !important; height: auto; }
-    
+    .app-container { display: block; height: auto; }
     .sidebar { width: 100%; margin-bottom: 16px; padding: 16px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
     .user-info { margin-bottom: 0; padding-bottom: 0; border-bottom: none; display: flex; align-items: center; gap: 10px; text-align: left; }
     .user-info h3 { margin-bottom: 0; font-size: 16px; }
     .user-info span { display: none; }
     .user-info button { margin-top: 0 !important; font-size: 13px !important; margin-left: 10px !important; }
-    
     .nav-btn { margin-bottom: 0; padding: 8px 12px; font-size: 13px; }
-    
-    /* Главная область на всю ширину */
-    .main-area { padding: 20px; min-height: 400px; display: block; }
-    .idea-form { margin-top: 20px; }
-    
+    .main-area { padding: 20px; min-height: 500px; }
     .idea-top { flex-direction: column; }
-    .btn-delete { width: 100%; text-align: center; margin-top: 10px; }
+    .btn-delete { width: 100%; text-align: center; }
     .admin-reply-box { flex-direction: column; }
-    .btn-reply { padding: 10px; width: 100%; margin-top: 10px; }
+    .btn-reply { padding: 10px; }
   }
 </style>
 </head>
@@ -179,13 +171,14 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const ADMIN_LOGIN = 'cat0687', 'relaxINGG', 'Jerka';
+    const ADMIN_LOGIN = 'cat0687';
     let currentUserLogin = null;
     let currentUserId = null;
     let isAdmin = false;
     let isLoginMode = true;
     let timerInterval = null;
 
+    // Счетчик символов
     window.updateCharCount = function() {
       const input = document.getElementById('suggest-input');
       const countText = document.getElementById('char-count-text');
@@ -260,8 +253,7 @@
           isAdmin = (currentUserLogin === ADMIN_LOGIN);
           
           document.getElementById('auth-screen').style.display = 'none';
-          document.getElementById('app-screen').style.display = 'flex'; // JS включает flex
-          
+          document.getElementById('app-screen').style.display = 'flex';
           document.getElementById('display-username').textContent = currentUserLogin;
           
           if (isAdmin) document.getElementById('admin-nav-btn').classList.remove('hidden');
@@ -359,7 +351,7 @@
           user: currentUserLogin,
           userId: currentUserId,
           text: text,
-          reply: null,
+          reply: null, // Поле для ответа админа
           timestamp: serverTimestamp()
         });
         
@@ -389,6 +381,7 @@
       }
     };
 
+    // Админка с ответами
     function loadAdminIdeas() {
       const list = document.getElementById('admin-ideas-list');
       list.innerHTML = 'Загрузка...';
@@ -425,11 +418,12 @@
               <button class="btn-reply" onclick="sendReply('${docSnap.id}')">Ответить</button>
             </div>
           `;
-          list.appendChild(api);
+          list.appendChild(card);
         });
       });
     }
 
+    // Отправка ответа
     window.sendReply = async function(docId) {
       const input = document.getElementById(`reply-input-${docId}`);
       const replyText = input.value.trim();
