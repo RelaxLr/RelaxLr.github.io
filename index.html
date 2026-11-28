@@ -52,6 +52,16 @@
   nav a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; }
   nav a:hover { color: var(--mint); }
   
+  .header-actions { display: flex; gap: 12px; align-items: center; }
+
+  /* Кнопка поддержки */
+  .support-btn {
+    background: transparent; border: 1px solid var(--mint); color: var(--mint);
+    padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: 0.2s; display: flex; align-items: center; gap: 8px;
+  }
+  .support-btn:hover { background: rgba(94, 234, 212, 0.1); }
+
   .discord-btn {
     background: rgba(88, 101, 242, 0.15); border: 1px solid rgba(88, 101, 242, 0.3);
     color: #aeb5ff; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
@@ -226,6 +236,7 @@
     footer { flex-direction: column; gap: 16px; padding: 20px; }
     .modal-content { max-width: 90%; }
     .section-head { flex-direction: column; align-items: flex-start; }
+    .header-actions { display: none; } /* Скрываем кнопки на мобилках, чтобы не мешали */
   }
 </style>
 </head>
@@ -253,18 +264,20 @@
       <a href="#versions">Версии</a>
       <a href="https://github.com/veer47194-design/relax-launcher" target="_blank">GitHub</a>
     </nav>
-    <!-- Кнопка поддержки (стилизованная под мятный цвет) -->
-    <a href="support.html" class="header-btn" style="margin-right: 10px; border-color: var(--mint); color: var(--mint);">
-      Поддержка
-    </a>
-    <a href="https://discord.gg/твой_инвайт" target="_blank" class="discord-btn">
-      <!-- ... иконка дискорда ... -->
-      Discord
-    </a>
-    <a href="https://discord.gg/твой_инвайт" target="_blank" class="discord-btn">
-      <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-      Discord
-    </a>
+    
+    <div class="header-actions">
+      <!-- Кнопка перехода на страницу поддержки -->
+      <a href="support.html" class="support-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+        Поддержка
+      </a>
+      
+      <!-- Кнопка Discord (не забудь заменить ссылку) -->
+      <a href="https://discord.gg/твой_инвайт" target="_blank" class="discord-btn">
+        <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+        Discord
+      </a>
+    </div>
   </header>
 
   <section class="hero">
@@ -391,8 +404,8 @@
     const REPO_NAME = 'relax-launcher';
     const changelogs = {};
     
-    let allReleases = []; // Храним все релизы
-    let currentOS = 'win'; // Текущая ОС (win или linux)
+    let allReleases = [];
+    let currentOS = 'win';
 
     function formatBytes(bytes) {
       if (bytes === 0) return '0 Б';
@@ -423,7 +436,6 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // Переключение ОС на главном экране
     function switchOS(os) {
       currentOS = os;
       document.getElementById('os-win').classList.toggle('active', os === 'win');
@@ -432,21 +444,16 @@
       document.getElementById('download-win').style.display = os === 'win' ? 'flex' : 'none';
       document.getElementById('download-linux').style.display = os === 'linux' ? 'flex' : 'none';
       
-      // Обновляем мета-инфо
       updateMetaInfo();
-      
-      // Синхронизируем вкладки внизу
       switchTab(os);
     }
 
-    // Переключение вкладок в списке версий
     function switchTab(os) {
       document.getElementById('tab-win').classList.toggle('active', os === 'win');
       document.getElementById('tab-linux').classList.toggle('active', os === 'linux');
       renderVersionList(os);
     }
 
-    // Обновление плашки с версией и размером
     function updateMetaInfo() {
       if (allReleases.length === 0) return;
       
@@ -457,7 +464,6 @@
 
       latest.assets.forEach(asset => {
         const name = asset.name.toLowerCase();
-        // Ищем файл именно под текущую ОС
         if (currentOS === 'win' && (name.includes('setup') || name.includes('portable')) && name.endsWith('.exe')) {
           size = asset.size;
         }
@@ -472,7 +478,6 @@
       meta.classList.remove('skeleton');
     }
 
-    // Отрисовка списка версий под выбранную ОС
     function renderVersionList(os) {
       const listContainer = document.getElementById('version-list');
       listContainer.innerHTML = '';
@@ -487,7 +492,6 @@
         let mainName = '', altName = '';
         let hasFile = false;
 
-        // Разбираем файлы внутри релиза
         release.assets.forEach(asset => {
           const name = asset.name.toLowerCase();
           
@@ -500,7 +504,7 @@
           }
         });
 
-        if (!hasFile) return; // Если для этой ОС файлов нет, пропускаем релиз
+        if (!hasFile) return;
         hasVersions = true;
 
         const hasChangelog = release.body && release.body.trim().length > 0;
@@ -551,10 +555,8 @@
         document.getElementById('hero-badge').textContent = `ВЕРСИЯ ${version} · УЖЕ ДОСТУПНА`;
         document.getElementById('hero-badge').classList.remove('skeleton');
 
-        // Настраиваем кнопки Windows
         let winSetup = '#', winPortable = '#';
-        // Настраиваем кнопки Linux
-        let linuxAppImage = '#', linuxDeb = '';
+        let linuxAppImage = '#', linuxDeb = '#';
 
         latest.assets.forEach(asset => {
           const name = asset.name.toLowerCase();
@@ -567,7 +569,6 @@
           if (name.includes('linux') && name.endsWith('.deb')) linuxDeb = asset.browser_download_url;
         });
 
-        // Скрываем кнопки, если файлов нет
         const btnSetup = document.getElementById('btn-setup');
         btnSetup.href = winSetup;
         if(winSetup === '#') btnSetup.style.display = 'none'; else { btnSetup.style.display = 'flex'; btnSetup.classList.remove('skeleton'); }
@@ -584,7 +585,6 @@
         btnLinuxDeb.href = linuxDeb;
         if(linuxDeb === '#') btnLinuxDeb.style.display = 'none'; else { btnLinuxDeb.style.display = 'flex'; btnLinuxDeb.classList.remove('skeleton'); }
 
-        // Запускаем первичную настройку
         updateMetaInfo();
         switchTab('win');
 
