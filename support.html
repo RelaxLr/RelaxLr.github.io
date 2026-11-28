@@ -16,54 +16,68 @@
     --danger: #ef4444;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-  body { background-color: var(--bg-main); color: var(--text-main); height: 100vh; display: flex; align-items: center; justify-content: center; }
+  body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
   
-  /* Окно входа */
+  /* --- ВХОД --- */
   .auth-box { background: var(--bg-card); border: 1px solid var(--border); padding: 40px; border-radius: 16px; width: 100%; max-width: 400px; }
   .auth-box h2 { text-align: center; margin-bottom: 24px; font-weight: 700; }
   .input-group { margin-bottom: 16px; }
   .input-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
-  .input-group input { width: 100%; padding: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; font-size: 14px; }
+  .input-group input { width: 100%; padding: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; font-size: 15px; }
   .input-group input:focus { border-color: var(--mint); }
-  .btn { width: 100%; padding: 14px; background: var(--mint); color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+  .btn { width: 100%; padding: 14px; background: var(--mint); color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; font-size: 15px; }
   .btn:hover { background: #2dd4bf; }
-  
-  /* Переключатель */
   .auth-switch { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
   .auth-switch span { color: var(--mint); cursor: pointer; font-weight: 600; }
-  
   .error-msg { color: var(--danger); font-size: 13px; margin-top: 10px; text-align: center; display: none; }
 
-  /* Интерфейс */
+  /* --- ОСНОВНОЙ ИНТЕРФЕЙС --- */
   .app-container { display: none; width: 100%; max-width: 1000px; height: 85vh; gap: 20px; }
+  
+  /* Сайдбар (слева на ПК, сверху на телефоне) */
   .sidebar { width: 250px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
   .user-info { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-  .user-info h3 { color: var(--mint); font-size: 18px; }
-  .nav-btn { background: transparent; border: none; color: var(--text-muted); padding: 12px 16px; text-align: left; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: 0.2s; font-size: 14px; }
+  .user-info h3 { color: var(--mint); font-size: 18px; margin-bottom: 4px; }
+  .user-info span { font-size: 12px; color: var(--text-muted); }
+  .nav-btn { background: transparent; border: none; color: var(--text-muted); padding: 12px 16px; text-align: left; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: 0.2s; font-size: 14px; display: flex; align-items: center; gap: 8px; }
   .nav-btn:hover, .nav-btn.active { background: rgba(94, 234, 212, 0.1); color: var(--mint); }
-  
+
+  /* Контент */
   .main-area { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; padding: 40px; }
   
   /* Форма идеи */
-  .idea-form textarea {
-    width: 100%; height: 150px; background: var(--bg-main); border: 1px solid var(--border);
-    border-radius: 12px; padding: 16px; color: white; resize: none; margin-bottom: 20px; outline: none; font-size: 15px;
-  }
+  .idea-form textarea { width: 100%; height: 150px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: white; resize: vertical; margin-bottom: 20px; outline: none; font-size: 15px; font-family: 'Inter', sans-serif; }
   .idea-form textarea:focus { border-color: var(--mint); }
-  .limit-text { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
-  .limit-text span { color: var(--mint); }
+  .limit-text { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
+  .timer-text { color: var(--mint); font-weight: 700; }
+  .timer-text.expired { color: var(--danger); }
 
   /* Админка */
   .admin-panel { display: none; flex-direction: column; height: 100%; }
   .admin-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-  .idea-card { background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .idea-card { background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .idea-content h4 { color: var(--mint); font-size: 14px; margin-bottom: 6px; }
-  .idea-content p { font-size: 15px; line-height: 1.5; }
-  .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+  .idea-content p { font-size: 15px; line-height: 1.5; word-break: break-word; }
+  .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; white-space: nowrap; }
   .btn-delete:hover { background: var(--danger); color: white; }
   
   .hidden { display: none !important; }
   .empty-text { color: var(--text-muted); text-align: center; margin-top: 20px; }
+
+  /* --- МОБИЛЬНАЯ ВЕРСИЯ --- */
+  @media (max-width: 768px) {
+    body { display: block; padding: 10px; }
+    .app-container { display: block; height: auto; }
+    .sidebar { width: 100%; margin-bottom: 16px; padding: 16px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .user-info { margin-bottom: 0; padding-bottom: 0; border-bottom: none; display: flex; align-items: center; gap: 10px; text-align: left; }
+    .user-info h3 { margin-bottom: 0; font-size: 16px; }
+    .user-info span { display: none; }
+    .user-info button { margin-top: 0 !important; font-size: 13px !important; margin-left: 10px !important; }
+    .nav-btn { margin-bottom: 0; padding: 8px 12px; font-size: 13px; }
+    .main-area { padding: 20px; min-height: 500px; }
+    .idea-card { flex-direction: column; }
+    .btn-delete { width: 100%; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -85,7 +99,6 @@
       <span id="switch-text">Нет аккаунта?</span> 
       <span onclick="toggleAuthMode()" id="switch-action">Зарегистрироваться</span>
     </div>
-    
     <div class="error-msg" id="auth-error"></div>
   </div>
 
@@ -94,31 +107,32 @@
     <div class="sidebar">
       <div class="user-info">
         <h3 id="display-username">User</h3>
-        <span style="font-size: 12px; color: var(--text-muted);">Игрок</span>
-        <br>
-        <button onclick="logout()" style="margin-top: 10px; background: none; border: none; color: var(--danger); cursor: pointer; font-size: 12px;">Выйти</button>
+        <span>Игрок</span>
+        <button onclick="logout()" style="background: none; border: none; color: var(--danger); cursor: pointer; font-size: 12px; margin-top: 8px;">Выйти</button>
       </div>
-      <button class="nav-btn active" onclick="switchTab('suggest')" id="nav-suggest">💡 Предложить идею</button>
-      <button class="nav-btn hidden" id="admin-nav-btn" onclick="switchTab('admin')" style="margin-top: auto; color: var(--danger);">👑 Идеи игроков</button>
+      <button class="nav-btn active" onclick="switchTab('suggest')" id="nav-suggest">💡 Идеи</button>
+      <button class="nav-btn hidden" id="admin-nav-btn" onclick="switchTab('admin')" style="color: var(--danger);">👑 Админка</button>
     </div>
 
     <div class="main-area">
+      <!-- Вкладка идеи -->
       <div id="tab-suggest" style="display: block;">
         <h2 style="margin-bottom: 10px;">Что добавить в лаунчер?</h2>
-        <p style="color: var(--text-muted); margin-bottom: 30px;">Напиши свою идею. Ты можешь отправить не более 5 идей.</p>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Напиши свою идею. Ты можешь отправить 1 идею раз в 24 часа.</p>
         
         <div class="idea-form">
-          <div class="limit-text">
-            <span>Осталось попыток: <span id="ideas-left">5</span> из 5</span>
+          <div class="limit-text" id="timer-container">
+            Статус: <span class="timer-text" id="timer-text">Можно отправить</span>
           </div>
           <textarea id="suggest-input" placeholder="Например: Добавьте поддержку модов для Forge 1.20..."></textarea>
-          <button class="btn" onclick="sendIdea()" style="max-width: 200px;">Отправить идею</button>
+          <button class="btn" onclick="sendIdea()" id="submit-idea-btn" style="max-width: 200px;">Отправить идею</button>
         </div>
       </div>
 
+      <!-- Вкладка админки -->
       <div id="tab-admin" class="admin-panel">
         <h2>Идеи от игроков</h2>
-        <p style="color: var(--text-muted);">Нажми «Очистить», чтобы удалить идею из базы.</p>
+        <p style="color: var(--text-muted);">Нажми «Очистить», чтобы удалить идею.</p>
         <div class="admin-list" id="admin-ideas-list"></div>
       </div>
     </div>
@@ -148,16 +162,19 @@
     let currentUserId = null;
     let isAdmin = false;
     let isLoginMode = true;
+    let timerInterval = null;
 
+    // Переключение Вход/Регистрация
     window.toggleAuthMode = function() {
       isLoginMode = !isLoginMode;
-      document.getElementById('auth-title').textContent = isLoginMode ? 'Вход в Relax' : 'Регистрация в Relax';
+      document.getElementById('auth-title').textContent = isLoginMode ? 'Вход в Relax' : 'Регистрация';
       document.getElementById('auth-btn').textContent = isLoginMode ? 'Войти' : 'Создать аккаунт';
       document.getElementById('switch-text').textContent = isLoginMode ? 'Нет аккаунта?' : 'Уже есть аккаунт?';
       document.getElementById('switch-action').textContent = isLoginMode ? 'Зарегистрироваться' : 'Войти';
       document.getElementById('auth-error').style.display = 'none';
     };
 
+    // Вход / Регистрация
     window.handleAuth = async function() {
       const loginVal = document.getElementById('login-input').value.trim();
       const passVal = document.getElementById('password-input').value;
@@ -188,15 +205,10 @@
           });
         }
       } catch (error) {
-        if (error.code === 'auth/email-already-in-use') {
-          errorMsg.textContent = 'Этот ник уже занят!';
-        } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-          errorMsg.textContent = 'Неверный логин или пароль';
-        } else if (error.code === 'auth/user-not-found') {
-          errorMsg.textContent = 'Аккаунт не найден. Зарегистрируйтесь.';
-        } else {
-          errorMsg.textContent = 'Ошибка: ' + error.message;
-        }
+        if (error.code === 'auth/email-already-in-use') errorMsg.textContent = 'Этот ник уже занят!';
+        else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') errorMsg.textContent = 'Неверный логин или пароль';
+        else if (error.code === 'auth/user-not-found') errorMsg.textContent = 'Аккаунт не найден. Зарегистрируйтесь.';
+        else errorMsg.textContent = 'Ошибка: ' + error.message;
         errorMsg.style.display = 'block';
       }
     };
@@ -205,6 +217,7 @@
       signOut(auth);
     };
 
+    // Следим за состоянием входа
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUserId = user.uid;
@@ -218,45 +231,98 @@
           document.getElementById('app-screen').style.display = 'flex';
           document.getElementById('display-username').textContent = currentUserLogin;
           
-          if (isAdmin) {
-            document.getElementById('admin-nav-btn').classList.remove('hidden');
-          } else {
-            document.getElementById('admin-nav-btn').classList.add('hidden');
-          }
+          if (isAdmin) document.getElementById('admin-nav-btn').classList.remove('hidden');
+          else document.getElementById('admin-nav-btn').classList.add('hidden');
           
-          checkUserLimit();
+          checkCooldown(); // Проверяем таймер
         }
       } else {
         document.getElementById('auth-screen').style.display = 'block';
         document.getElementById('app-screen').style.display = 'none';
         document.getElementById('password-input').value = '';
+        if(timerInterval) clearInterval(timerInterval);
       }
     });
 
-    async function checkUserLimit() {
+    // Проверка 24-часового таймера
+    async function checkCooldown() {
       if (!currentUserLogin) return;
       
-      const q = query(collection(db, "suggestions"), where("user", "==", currentUserLogin));
+      const q = query(collection(db, "suggestions"), where("userId", "==", currentUserId));
       const querySnapshot = await getDocs(q);
-      const count = querySnapshot.size;
-      const left = 5 - count;
       
-      document.getElementById('ideas-left').textContent = left > 0 ? left : 0;
-      
-      const btn = document.querySelector('#tab-suggest .btn');
-      if (left <= 0) {
-        document.getElementById('suggest-input').disabled = true;
-        btn.disabled = true;
-        btn.style.opacity = '0.5';
-        btn.textContent = 'Лимит исчерпан';
+      const btn = document.getElementById('submit-idea-btn');
+      const textarea = document.getElementById('suggest-input');
+      const timerText = document.getElementById('timer-text');
+      const timerContainer = document.getElementById('timer-container');
+
+      if (querySnapshot.empty) {
+        // Идей нет - можно отправлять
+        setFormEnabled(true);
+        timerText.textContent = 'Можно отправить';
+        timerText.classList.remove('expired');
+        return;
+      }
+
+      // Ищем самую последнюю идею
+      let latestTimestamp = 0;
+      querySnapshot.forEach(doc => {
+        const t = doc.data().timestamp?.toMillis() || 0;
+        if (t > latestTimestamp) latestTimestamp = t;
+      });
+
+      const now = Date.now();
+      const cooldown = 24 * 60 * 60 * 1000; // 24 часа в миллисекундах
+      const nextAllowedTime = latestTimestamp + cooldown;
+
+      if (now < nextAllowedTime) {
+        // Таймер еще идет
+        setFormEnabled(false);
+        timerText.classList.add('expired');
+        
+        if(timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          const currentNow = Date.now();
+          const diff = nextAllowedTime - currentNow;
+
+          if (diff <= 0) {
+            clearInterval(timerInterval);
+            setFormEnabled(true);
+            timerText.textContent = 'Можно отправить';
+            timerText.classList.remove('expired');
+          } else {
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            timerText.textContent = `Подождите ${hours}ч ${minutes}м ${seconds}с`;
+          }
+        }, 1000);
       } else {
-        document.getElementById('suggest-input').disabled = false;
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        btn.textContent = 'Отправить идею';
+        // 24 часа прошли
+        setFormEnabled(true);
+        timerText.textContent = 'Можно отправить';
+        timerText.classList.remove('expired');
       }
     }
 
+    function setFormEnabled(enabled) {
+      const btn = document.getElementById('submit-idea-btn');
+      const textarea = document.getElementById('suggest-input');
+      
+      if (enabled) {
+        textarea.disabled = false;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.textContent = 'Отправить идею';
+      } else {
+        textarea.disabled = true;
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.textContent = 'Подождите...';
+      }
+    }
+
+    // Отправка идеи
     window.sendIdea = async function() {
       const text = document.getElementById('suggest-input').value.trim();
       if (!text) return alert('Напиши идею!');
@@ -266,17 +332,18 @@
           user: currentUserLogin,
           userId: currentUserId,
           text: text,
-          timestamp: serverTimestamp()
+          timestamp: serverTimestamp() // Записываем точное время
         });
         
         document.getElementById('suggest-input').value = '';
         alert('Идея отправлена! Спасибо.');
-        checkUserLimit();
+        checkCooldown(); // Включаем таймер
       } catch (e) {
         alert('Ошибка отправки: ' + e.message);
       }
     };
 
+    // Вкладки
     window.switchTab = function(tab) {
       document.getElementById('tab-suggest').style.display = 'none';
       document.getElementById('tab-admin').style.display = 'none';
@@ -294,6 +361,7 @@
       }
     };
 
+    // Админка
     function loadAdminIdeas() {
       const list = document.getElementById('admin-ideas-list');
       list.innerHTML = 'Загрузка...';
