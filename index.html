@@ -29,392 +29,181 @@
     overflow-x: hidden;
   }
 
+  /* Фоновые пятна */
   body::before, body::after {
     content: '';
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(150px);
-    z-index: 0;
-    pointer-events: none;
+    position: fixed; border-radius: 50%; filter: blur(150px); z-index: 0; pointer-events: none;
   }
   body::before { width: 500px; height: 500px; background: rgba(94, 234, 212, 0.08); top: -150px; left: -150px; }
   body::after { width: 400px; height: 400px; background: rgba(94, 234, 212, 0.05); bottom: -100px; right: -100px; }
 
   /* Хедер */
   header {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 60px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(10, 12, 11, 0.8);
-    backdrop-filter: blur(10px);
+    position: relative; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; border-bottom: 1px solid var(--border);
+    background: rgba(10, 12, 11, 0.8); backdrop-filter: blur(10px);
   }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-  }
-  .logo-icon {
-    width: 32px; height: 32px;
-    background: none; 
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-  }
-  .logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .logo { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
+  .logo-icon { width: 32px; height: 32px; border-radius: 8px; overflow: hidden; }
+  .logo-icon svg { width: 100%; height: 100%; }
   .logo span { color: var(--mint); }
   
   nav { display: flex; gap: 32px; align-items: center; }
-  nav a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    transition: 0.2s;
-  }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; }
   nav a:hover { color: var(--mint); }
   
   .discord-btn {
-    background: rgba(88, 101, 242, 0.15);
-    border: 1px solid rgba(88, 101, 242, 0.3);
-    color: #aeb5ff;
-    padding: 8px 18px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: 0.2s;
-    text-decoration: none;
+    background: rgba(88, 101, 242, 0.15); border: 1px solid rgba(88, 101, 242, 0.3);
+    color: #aeb5ff; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; text-decoration: none;
   }
   .discord-btn:hover { background: var(--discord); color: #fff; border-color: var(--discord); }
   .discord-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
   /* Главный экран */
   .hero {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 80px 20px 40px;
+    position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 80px 20px 40px;
   }
   
   .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(94, 234, 212, 0.1);
-    border: 1px solid rgba(94, 234, 212, 0.3);
-    color: var(--mint);
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 24px;
-    letter-spacing: 1px;
-    transition: 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(94, 234, 212, 0.1); border: 1px solid rgba(94, 234, 212, 0.3);
+    color: var(--mint); padding: 6px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 600; margin-bottom: 24px; letter-spacing: 1px; transition: 0.3s;
   }
   .hero-badge::before {
     content: ''; width: 6px; height: 6px; border-radius: 50%;
     background: var(--mint); box-shadow: 0 0 10px var(--mint);
   }
 
-  .hero h1 {
-    font-size: 64px;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 20px;
-    letter-spacing: -1px;
+  .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; letter-spacing: -1px; }
+  .hero h1 span { background: linear-gradient(90deg, var(--mint), #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { font-size: 18px; color: var(--text-muted); max-width: 650px; line-height: 1.6; margin-bottom: 40px; }
+
+  /* Переключатель ОС */
+  .os-switcher {
+    display: flex; gap: 8px; background: var(--bg-card); padding: 6px;
+    border-radius: 12px; border: 1px solid var(--border); margin-bottom: 32px;
   }
-  .hero h1 span {
-    background: linear-gradient(90deg, var(--mint), #06b6d4);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .os-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s;
   }
-  .hero p {
-    font-size: 18px;
-    color: var(--text-muted);
-    max-width: 650px;
-    line-height: 1.6;
-    margin-bottom: 40px;
-  }
+  .os-btn.active { background: rgba(94, 234, 212, 0.15); color: var(--mint); }
+  .os-btn:hover:not(.active) { color: var(--text-main); }
+  .os-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
   /* Кнопки скачивания */
-  .download-group {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 24px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
+  .download-group { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; justify-content: center; }
   .btn-download {
-    background: var(--mint);
-    color: #000;
-    padding: 16px 36px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: 0.3s;
-    box-shadow: 0 0 30px rgba(94, 234, 212, 0.2);
-    text-decoration: none;
+    background: var(--mint); color: #000; padding: 16px 36px; border-radius: 12px;
+    font-size: 16px; font-weight: 700; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 12px; transition: 0.3s;
+    box-shadow: 0 0 30px rgba(94, 234, 212, 0.2); text-decoration: none;
   }
-  .btn-download:hover {
-    background: var(--mint-hover);
-    box-shadow: 0 0 40px rgba(94, 234, 212, 0.4);
-    transform: translateY(-2px);
-  }
+  .btn-download:hover { background: var(--mint-hover); box-shadow: 0 0 40px rgba(94, 234, 212, 0.4); transform: translateY(-2px); }
   .btn-download svg { width: 20px; height: 20px; fill: currentColor; }
 
   .btn-secondary {
-    background: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--border);
-    padding: 16px 32px;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    transition: 0.2s;
-    text-decoration: none;
+    background: transparent; color: var(--text-main); border: 1px solid var(--border);
+    padding: 16px 32px; border-radius: 12px; font-size: 15px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s; text-decoration: none;
   }
   .btn-secondary:hover { border-color: var(--text-muted); background: rgba(255,255,255,0.02); }
 
-  .meta-info {
-    font-size: 13px;
-    color: var(--text-muted);
-    margin-bottom: 60px;
-  }
+  .meta-info { font-size: 13px; color: var(--text-muted); margin-bottom: 60px; }
   .meta-info strong { color: var(--text-main); font-weight: 600; }
   .meta-info span { margin: 0 8px; opacity: 0.3; }
 
   /* Секция версий */
-  .versions-section {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 20px 80px;
-    width: 100%;
+  .versions-section { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; width: 100%; }
+  .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
+  .section-head h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .section-head p { color: var(--text-muted); font-size: 14px; }
+  
+  /* Вкладки в секции версий */
+  .tabs { display: flex; gap: 8px; background: var(--bg-card); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .tab-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: 0.2s;
   }
-  .versions-section h2 {
-    font-size: 28px;
-    margin-bottom: 8px;
-    font-weight: 700;
-  }
-  .versions-section p {
-    color: var(--text-muted);
-    margin-bottom: 32px;
-    font-size: 14px;
-  }
-  .version-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .tab-btn.active { background: rgba(255,255,255,0.1); color: var(--text-main); }
+  
+  .version-list { display: flex; flex-direction: column; gap: 12px; }
   .version-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 20px 24px;
-    border-radius: 12px;
-    transition: 0.2s;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg-card); border: 1px solid var(--border); padding: 20px 24px; border-radius: 12px; transition: 0.2s;
   }
   .version-item:hover { border-color: rgba(94, 234, 212, 0.3); background: var(--bg-card-hover); }
   .version-info { display: flex; flex-direction: column; gap: 4px; }
   .version-num { font-size: 18px; font-weight: 700; }
   .version-num .badge-latest { font-size: 12px; color: var(--mint); font-weight: 600; margin-left: 10px; background: rgba(94, 234, 212, 0.1); padding: 2px 8px; border-radius: 4px; }
   .version-date { font-size: 13px; color: var(--text-muted); }
-  .version-actions { display: flex; gap: 10px; }
+  .version-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   
   .btn-version {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    color: var(--text-main);
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: 0.2s;
-    text-decoration: none;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-main);
+    padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.2s; text-decoration: none;
   }
   .btn-version:hover { background: var(--mint); color: #000; border-color: var(--mint); }
   .btn-version svg { width: 14px; height: 14px; fill: currentColor; }
   
-  /* Кнопка "Что нового" */
-  .btn-changelog {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-  }
-  .btn-changelog:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: var(--text-main);
-    border-color: var(--text-muted);
+  .btn-changelog { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+  .btn-changelog:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-main); border-color: var(--text-muted); }
+
+  /* Пустое состояние */
+  .empty-state {
+    text-align: center; padding: 40px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 12px; color: var(--text-muted);
   }
 
   /* Фичи */
-  .features {
-    position: relative;
-    z-index: 2;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 60px 20px 100px;
-    width: 100%;
-    border-top: 1px solid var(--border);
-  }
-  .features h2 {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 48px;
-    font-weight: 700;
-  }
-  .features-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  .feature-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 32px;
-    border-radius: 16px;
-    transition: 0.3s;
-  }
+  .features { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 60px 20px 100px; width: 100%; border-top: 1px solid var(--border); }
+  .features h2 { text-align: center; font-size: 32px; margin-bottom: 48px; font-weight: 700; }
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature-card { background: var(--bg-card); border: 1px solid var(--border); padding: 32px; border-radius: 16px; transition: 0.3s; }
   .feature-card:hover { border-color: rgba(94, 234, 212, 0.3); transform: translateY(-4px); }
-  .feature-icon {
-    width: 48px; height: 48px;
-    background: rgba(94, 234, 212, 0.1);
-    color: var(--mint);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 20px;
-    font-size: 22px;
-  }
+  .feature-icon { width: 48px; height: 48px; background: rgba(94, 234, 212, 0.1); color: var(--mint); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 22px; }
   .feature-card h3 { font-size: 18px; margin-bottom: 10px; font-weight: 600; }
   .feature-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 
-  /* Скелетон для загрузки */
+  /* Скелетон */
   .skeleton {
     background: linear-gradient(90deg, var(--bg-card) 25%, #1e2421 50%, var(--bg-card) 75%);
-    background-size: 200% 100%;
-    animation: loading 1.5s infinite;
-    border-radius: 8px;
-    color: transparent !important;
-    pointer-events: none;
+    background-size: 200% 100%; animation: loading 1.5s infinite; border-radius: 8px;
+    color: transparent !important; pointer-events: none;
   }
-  @keyframes loading {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-  }
+  @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-  /* --- МОДАЛЬНОЕ ОКНО (ПОПАП) --- */
+  /* Модалка */
   .modal-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
   }
-  .modal-overlay.active {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .modal-overlay.active { opacity: 1; pointer-events: auto; }
   .modal-content {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    width: 100%;
-    max-width: 600px;
-    max-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    transform: translateY(20px);
-    transition: transform 0.3s ease;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+    width: 100%; max-width: 600px; max-height: 80vh; display: flex; flex-direction: column;
+    transform: translateY(20px); transition: transform 0.3s ease; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
   }
-  .modal-overlay.active .modal-content {
-    transform: translateY(0);
-  }
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px;
-    border-bottom: 1px solid var(--border);
-  }
-  .modal-header h3 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--mint);
-  }
-  .modal-close {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-size: 24px;
-    cursor: pointer;
-    transition: 0.2s;
-    line-height: 1;
-  }
+  .modal-overlay.active .modal-content { transform: translateY(0); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 24px; border-bottom: 1px solid var(--border); }
+  .modal-header h3 { font-size: 20px; font-weight: 700; color: var(--mint); }
+  .modal-close { background: transparent; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; transition: 0.2s; line-height: 1; }
   .modal-close:hover { color: #fff; }
-  .modal-body {
-    padding: 24px;
-    overflow-y: auto;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text-main);
-    white-space: pre-wrap; /* Сохраняет переносы строк из GitHub */
-  }
-  
-  /* Стилизация маркдауна внутри попапа (если GitHub вернет markdown) */
-  .modal-body h1, .modal-body h2, .modal-body h3 { margin-top: 16px; margin-bottom: 8px; font-size: 16px; }
-  .modal-body ul { padding-left: 20px; margin-bottom: 16px; }
-  .modal-body li { margin-bottom: 6px; }
+  .modal-body { padding: 24px; overflow-y: auto; font-size: 15px; line-height: 1.6; color: var(--text-main); white-space: pre-wrap; }
 
   /* Футер */
   footer {
-    position: relative;
-    z-index: 2;
-    border-top: 1px solid var(--border);
-    padding: 30px 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    color: var(--text-muted);
+    position: relative; z-index: 2; border-top: 1px solid var(--border);
+    padding: 30px 60px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--text-muted);
   }
   footer a { color: var(--text-muted); text-decoration: none; margin-left: 20px; transition: 0.2s; }
   footer a:hover { color: var(--mint); }
@@ -432,20 +221,19 @@
     .features-grid { grid-template-columns: 1fr; }
     .download-group { flex-direction: column; width: 100%; max-width: 300px; }
     .version-item { flex-direction: column; gap: 16px; align-items: flex-start; }
-    .version-actions { width: 100%; flex-wrap: wrap; }
+    .version-actions { width: 100%; }
     .btn-version, .btn-changelog { flex: 1; justify-content: center; }
     footer { flex-direction: column; gap: 16px; padding: 20px; }
     .modal-content { max-width: 90%; }
+    .section-head { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
 <body>
 
-  <!-- ХЕДЕР -->
   <header>
     <div class="logo">
       <div class="logo-icon">
-        <!-- Твоя иконка -->
         <svg viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="256" height="256" rx="48" fill="url(#bg_gradient)"/>
           <path d="M80 180V76H136C159.196 76 178 94.804 178 118C178 141.196 159.196 160 136 160H112V180H80ZM112 132H136C143.732 132 150 125.732 150 118C150 110.268 143.732 104 136 104H112V132Z" fill="white"/>
@@ -471,13 +259,25 @@
     </a>
   </header>
 
-  <!-- ГЛАВНЫЙ ЭКРАН -->
   <section class="hero">
     <div class="hero-badge skeleton" id="hero-badge">ЗАГРУЗКА ВЕРСИИ...</div>
     <h1>Запускай Minecraft <span>без лагов</span><br>и лишней боли</h1>
-    <p>Relax Launcher — быстрый и лёгкий лаунчер для Windows. Vanilla, Fabric, Forge, Modrinth, Ely.by, автоподбор Java и FPS Boost — всё в одном окне.</p>
+    <p>Relax Launcher — быстрый и лёгкий лаунчер. Vanilla, Fabric, Forge, Modrinth, Ely.by, автоподбор Java и FPS Boost — всё в одном окне.</p>
     
-    <div class="download-group">
+    <!-- Переключатель платформ -->
+    <div class="os-switcher">
+      <button class="os-btn active" onclick="switchOS('win')" id="os-win">
+        <svg viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+        Windows
+      </button>
+      <button class="os-btn" onclick="switchOS('linux')" id="os-linux">
+        <svg viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3.422c-1.757.908-3 2.653-3 4.578 0 2.316 1.855 4.284 4.205 4.832l.785 2.351c.151.451.554.751 1.03.751h3.96c.476 0 .879-.3 1.03-.751l.785-2.351C18.145 19.284 20 17.316 20 15c0-1.925-1.243-3.67-3-4.578V7c0-2.757-2.243-5-5-5zm-2 9V7c0-1.103.897-2 2-2s2 .897 2 2v4H10z"/></svg>
+        Linux
+      </button>
+    </div>
+
+    <!-- Кнопки скачивания (Windows) -->
+    <div class="download-group" id="download-win">
       <a href="#" id="btn-setup" class="btn-download skeleton">
         <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         Скачать установщик
@@ -488,22 +288,41 @@
       </a>
     </div>
 
+    <!-- Кнопки скачивания (Linux) -->
+    <div class="download-group" id="download-linux" style="display: none;">
+      <a href="#" id="btn-linux-appimage" class="btn-download skeleton">
+        <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Скачать AppImage
+      </a>
+      <a href="#" id="btn-linux-deb" class="btn-secondary skeleton">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
+        .deb пакет
+      </a>
+    </div>
+
+    <!-- Инфо о размере и версии -->
     <div class="meta-info skeleton" id="meta-info" style="padding: 4px 10px;">
-      <strong>v0.0.0</strong> <span>|</span> <strong>~0 МБ</strong> <span>|</span> Windows 10/11 (x64)
+      <strong>v0.0.0</strong> <span>|</span> <strong>~0 МБ</strong> <span>|</span> Выберите ОС
     </div>
   </section>
 
-  <!-- СЕКЦИЯ С ВЕРСИЯМИ -->
   <section class="versions-section" id="versions">
-    <h2>Все версии</h2>
-    <p>Скачивай последнюю или предыдущие версии лаунчера прямо с GitHub.</p>
+    <div class="section-head">
+      <div>
+        <h2>Все версии</h2>
+        <p>Выберите ОС, чтобы отфильтровать релизы.</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('win')" id="tab-win">Windows</button>
+        <button class="tab-btn" onclick="switchTab('linux')" id="tab-linux">Linux</button>
+      </div>
+    </div>
     
     <div class="version-list" id="version-list">
       <div style="color: var(--text-muted);">Загрузка релизов...</div>
     </div>
   </section>
 
-  <!-- ФИЧИ -->
   <section class="features" id="features">
     <h2>Почему Relax?</h2>
     <div class="features-grid">
@@ -540,20 +359,16 @@
     </div>
   </section>
 
-  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ CHANGELOG -->
   <div class="modal-overlay" id="changelog-modal">
     <div class="modal-content">
       <div class="modal-header">
         <h3 id="modal-title">Что нового</h3>
         <button class="modal-close" onclick="closeModal()">&times;</button>
       </div>
-      <div class="modal-body" id="modal-body">
-        Загрузка...
-      </div>
+      <div class="modal-body" id="modal-body">Загрузка...</div>
     </div>
   </div>
 
-  <!-- ФУТЕР -->
   <footer>
     <div>© 2026 Relax Launcher. Не является официальным продуктом Mojang.</div>
     <div>
@@ -566,168 +381,212 @@
   <script>
     const REPO_OWNER = 'veer47194-design';
     const REPO_NAME = 'relax-launcher';
-    
-    // Хранилище для текстов обновлений
     const changelogs = {};
+    
+    let allReleases = []; // Храним все релизы
+    let currentOS = 'win'; // Текущая ОС (win или linux)
 
     function formatBytes(bytes) {
       if (bytes === 0) return '0 Б';
-      const k = 1024;
-      const sizes = ['Б', 'КБ', 'МБ', 'ГБ'];
+      const k = 1024, sizes = ['Б', 'КБ', 'МБ', 'ГБ'];
       const i = Math.floor(Math.log(bytes) / Math.log(k));
       return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
     }
 
     function formatDate(dateString) {
-      const options = { year: 'numeric', month: 'short', day: 'numeric' };
-      return new Date(dateString).toLocaleDateString('ru-RU', options);
+      return new Date(dateString).toLocaleDateString('ru-RU', { year: 'numeric', month: 'short', day: 'numeric' });
     }
 
-    // Открытие и закрытие модалки
     function openModal(version, date) {
-      const modal = document.getElementById('changelog-modal');
+      document.getElementById('changelog-modal').classList.add('active');
       document.getElementById('modal-title').textContent = `Обновление ${version} (${date})`;
-      
-      const body = document.getElementById('modal-body');
-      // Берем текст из нашего хранилища. Если пусто — пишем заглушку
-      body.textContent = changelogs[version] || 'Описание изменений для этой версии не добавлено.';
-      
-      modal.classList.add('active');
+      document.getElementById('modal-body').textContent = changelogs[version] || 'Описание изменений не добавлено.';
     }
 
     function closeModal() {
       document.getElementById('changelog-modal').classList.remove('active');
     }
 
-    // Закрытие по клику вне окна
     document.getElementById('changelog-modal').addEventListener('click', function(e) {
       if (e.target === this) closeModal();
     });
 
-    // Закрытие на Escape
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closeModal();
     });
 
+    // Переключение ОС на главном экране
+    function switchOS(os) {
+      currentOS = os;
+      document.getElementById('os-win').classList.toggle('active', os === 'win');
+      document.getElementById('os-linux').classList.toggle('active', os === 'linux');
+      
+      document.getElementById('download-win').style.display = os === 'win' ? 'flex' : 'none';
+      document.getElementById('download-linux').style.display = os === 'linux' ? 'flex' : 'none';
+      
+      // Обновляем мета-инфо
+      updateMetaInfo();
+      
+      // Синхронизируем вкладки внизу
+      switchTab(os);
+    }
+
+    // Переключение вкладок в списке версий
+    function switchTab(os) {
+      document.getElementById('tab-win').classList.toggle('active', os === 'win');
+      document.getElementById('tab-linux').classList.toggle('active', os === 'linux');
+      renderVersionList(os);
+    }
+
+    // Обновление плашки с версией и размером
+    function updateMetaInfo() {
+      if (allReleases.length === 0) return;
+      
+      const latest = allReleases[0];
+      const version = latest.tag_name.replace('v', '');
+      let size = 0;
+      let osText = currentOS === 'win' ? 'Windows 10/11 (x64)' : 'Linux (x64)';
+
+      latest.assets.forEach(asset => {
+        const name = asset.name.toLowerCase();
+        // Ищем файл именно под текущую ОС
+        if (currentOS === 'win' && (name.includes('setup') || name.includes('portable')) && name.endsWith('.exe')) {
+          size = asset.size;
+        }
+        if (currentOS === 'linux' && name.includes('linux') && (name.endsWith('.appimage') || name.endsWith('.deb'))) {
+          size = asset.size;
+        }
+      });
+
+      const meta = document.getElementById('meta-info');
+      const sizeText = size > 0 ? formatBytes(size) : 'Неизвестно';
+      meta.innerHTML = `<strong>v${version}</strong> <span>|</span> <strong>~${sizeText}</strong> <span>|</span> ${osText}`;
+      meta.classList.remove('skeleton');
+    }
+
+    // Отрисовка списка версий под выбранную ОС
+    function renderVersionList(os) {
+      const listContainer = document.getElementById('version-list');
+      listContainer.innerHTML = '';
+      let hasVersions = false;
+
+      allReleases.forEach((release, index) => {
+        const rVersion = release.tag_name.replace('v', '');
+        const rDate = formatDate(release.published_at);
+        const isLatest = index === 0;
+        
+        let mainFile = '#', altFile = '#';
+        let mainName = '', altName = '';
+        let hasFile = false;
+
+        // Разбираем файлы внутри релиза
+        release.assets.forEach(asset => {
+          const name = asset.name.toLowerCase();
+          
+          if (os === 'win') {
+            if (name.includes('setup') && name.endsWith('.exe')) { mainFile = asset.browser_download_url; mainName = 'Установщик'; hasFile = true; }
+            if (name.includes('portable') && name.endsWith('.exe')) { altFile = asset.browser_download_url; altName = 'Portable'; hasFile = true; }
+          } else if (os === 'linux') {
+            if (name.includes('linux') && name.endsWith('.appimage')) { mainFile = asset.browser_download_url; mainName = 'AppImage'; hasFile = true; }
+            if (name.includes('linux') && name.endsWith('.deb')) { altFile = asset.browser_download_url; altName = '.deb'; hasFile = true; }
+          }
+        });
+
+        if (!hasFile) return; // Если для этой ОС файлов нет, пропускаем релиз
+        hasVersions = true;
+
+        const hasChangelog = release.body && release.body.trim().length > 0;
+        const changelogBtn = hasChangelog 
+          ? `<button onclick="openModal('${rVersion}', '${rDate}')" class="btn-version btn-changelog">
+               <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Что нового
+             </button>` : '';
+
+        const itemHTML = `
+          <div class="version-item">
+            <div class="version-info">
+              <div class="version-num">
+                ${rVersion} ${isLatest ? '<span class="badge-latest">Последняя</span>' : ''}
+              </div>
+              <div class="version-date">${rDate}</div>
+            </div>
+            <div class="version-actions">
+              ${changelogBtn}
+              ${mainFile !== '#' ? `<a href="${mainFile}" class="btn-version"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> ${mainName}</a>` : ''}
+              ${altFile !== '#' ? `<a href="${altFile}" class="btn-version"><svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg> ${altName}</a>` : ''}
+            </div>
+          </div>
+        `;
+        listContainer.insertAdjacentHTML('beforeend', itemHTML);
+      });
+
+      if (!hasVersions) {
+        listContainer.innerHTML = `<div class="empty-state">Для этой операционной системы версий пока нет.<br>Загляните позже!</div>`;
+      }
+    }
+
     async function fetchReleases() {
       try {
         const response = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=10`);
-        
         if (!response.ok) throw new Error('Ошибка GitHub API');
+        allReleases = await response.json();
         
-        const releases = await response.json();
-        
-        if (releases.length === 0) {
+        if (allReleases.length === 0) {
           document.getElementById('hero-badge').textContent = 'РЕЛИЗОВ ПОКА НЕТ';
           document.getElementById('hero-badge').classList.remove('skeleton');
-          document.getElementById('version-list').innerHTML = '<div style="color: var(--text-muted);">Релизы еще не опубликованы. Загляни позже!</div>';
+          document.getElementById('version-list').innerHTML = '<div class="empty-state">Релизы еще не опубликованы.</div>';
           return;
         }
 
-        const latest = releases[0];
+        const latest = allReleases[0];
         const version = latest.tag_name.replace('v', '');
         
-        // --- 1. ОБНОВЛЯЕМ ГЛАВНЫЙ ЭКРАН ---
-        const badge = document.getElementById('hero-badge');
-        badge.textContent = `ВЕРСИЯ ${version} · УЖЕ ДОСТУПНА`;
-        badge.classList.remove('skeleton');
-        
-        let setupUrl = '#', portableUrl = '#';
-        let setupSize = 0;
+        document.getElementById('hero-badge').textContent = `ВЕРСИЯ ${version} · УЖЕ ДОСТУПНА`;
+        document.getElementById('hero-badge').classList.remove('skeleton');
+
+        // Настраиваем кнопки Windows
+        let winSetup = '#', winPortable = '#';
+        // Настраиваем кнопки Linux
+        let linuxAppImage = '#', linuxDeb = '';
 
         latest.assets.forEach(asset => {
           const name = asset.name.toLowerCase();
-          if (name.includes('setup') && name.endsWith('.exe')) {
-            setupUrl = asset.browser_download_url;
-            setupSize = asset.size;
-          }
-          if (name.includes('portable') && name.endsWith('.exe')) {
-            portableUrl = asset.browser_download_url;
-          }
+          changelogs[version] = latest.body || '';
+
+          if (name.includes('setup') && name.endsWith('.exe')) winSetup = asset.browser_download_url;
+          if (name.includes('portable') && name.endsWith('.exe')) winPortable = asset.browser_download_url;
+          
+          if (name.includes('linux') && name.endsWith('.appimage')) linuxAppImage = asset.browser_download_url;
+          if (name.includes('linux') && name.endsWith('.deb')) linuxDeb = asset.browser_download_url;
         });
 
+        // Скрываем кнопки, если файлов нет
         const btnSetup = document.getElementById('btn-setup');
-        btnSetup.href = setupUrl;
-        btnSetup.classList.remove('skeleton');
+        btnSetup.href = winSetup;
+        if(winSetup === '#') btnSetup.style.display = 'none'; else { btnSetup.style.display = 'flex'; btnSetup.classList.remove('skeleton'); }
 
         const btnPortable = document.getElementById('btn-portable');
-        btnPortable.href = portableUrl;
-        btnPortable.classList.remove('skeleton');
+        btnPortable.href = winPortable;
+        if(winPortable === '#') btnPortable.style.display = 'none'; else { btnPortable.style.display = 'flex'; btnPortable.classList.remove('skeleton'); }
 
-        const meta = document.getElementById('meta-info');
-        const sizeText = setupSize > 0 ? formatBytes(setupSize) : 'Неизвестно';
-        meta.innerHTML = `<strong>v${version}</strong> <span>|</span> <strong>~${sizeText}</strong> <span>|</span> Windows 10/11 (x64)`;
-        meta.classList.remove('skeleton');
+        const btnLinuxApp = document.getElementById('btn-linux-appimage');
+        btnLinuxApp.href = linuxAppImage;
+        if(linuxAppImage === '#') btnLinuxApp.style.display = 'none'; else { btnLinuxApp.style.display = 'flex'; btnLinuxApp.classList.remove('skeleton'); }
 
-        // --- 2. ОБНОВЛЯЕМ СПИСОК ВЕРСИЙ ---
-        const listContainer = document.getElementById('version-list');
-        listContainer.innerHTML = '';
+        const btnLinuxDeb = document.getElementById('btn-linux-deb');
+        btnLinuxDeb.href = linuxDeb;
+        if(linuxDeb === '#') btnLinuxDeb.style.display = 'none'; else { btnLinuxDeb.style.display = 'flex'; btnLinuxDeb.classList.remove('skeleton'); }
 
-        releases.forEach((release, index) => {
-          const rVersion = release.tag_name.replace('v', '');
-          const rDate = formatDate(release.published_at);
-          const isLatest = index === 0;
-          
-          // Сохраняем текст релиза (body) в наше хранилище для модалки
-          // Если текста нет, сохраняем пустую строку
-          changelogs[rVersion] = release.body || '';
-
-          let rSetup = '#', rPortable = '#';
-          release.assets.forEach(asset => {
-            const name = asset.name.toLowerCase();
-            if (name.includes('setup') && name.endsWith('.exe')) rSetup = asset.browser_download_url;
-            if (name.includes('portable') && name.endsWith('.exe')) rPortable = asset.browser_download_url;
-          });
-
-          // Кнопка "Что нового" показывается только если есть текст в body
-          const hasChangelog = release.body && release.body.trim().length > 0;
-          const changelogBtn = hasChangelog 
-            ? `<button onclick="openModal('${rVersion}', '${rDate}')" class="btn-version btn-changelog">
-                 <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Что нового
-               </button>` 
-            : '';
-
-          const itemHTML = `
-            <div class="version-item">
-              <div class="version-info">
-                <div class="version-num">
-                  ${rVersion} 
-                  ${isLatest ? '<span class="badge-latest">Последняя</span>' : ''}
-                </div>
-                <div class="version-date">${rDate}</div>
-              </div>
-              <div class="version-actions">
-                ${changelogBtn}
-                ${rSetup !== '#' ? `
-                <a href="${rSetup}" class="btn-version">
-                  <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Установщик
-                </a>` : ''}
-                ${rPortable !== '#' ? `
-                <a href="${rPortable}" class="btn-version">
-                  <svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg> Portable
-                </a>` : ''}
-              </div>
-            </div>
-          `;
-          listContainer.insertAdjacentHTML('beforeend', itemHTML);
-        });
+        // Запускаем первичную настройку
+        updateMetaInfo();
+        switchTab('win');
 
       } catch (error) {
-        console.error('Ошибка загрузки релизов:', error);
+        console.error(error);
         document.getElementById('hero-badge').textContent = 'ОШИБКА ЗАГРУЗКИ';
         document.getElementById('hero-badge').classList.remove('skeleton');
         document.getElementById('meta-info').textContent = 'Не удалось получить данные с GitHub';
         document.getElementById('meta-info').classList.remove('skeleton');
-        
-        document.getElementById('btn-setup').href = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
-        document.getElementById('btn-portable').href = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/latest`;
-        document.getElementById('version-list').innerHTML = `
-          <div style="color: var(--text-muted);">
-            Не удалось загрузить список версий. 
-            <br><br>
-            <a href="https://github.com/${REPO_OWNER}/${REPO_NAME}/releases" target="_blank" style="color: var(--mint);">Перейти ко всем релизам на GitHub →</a>
-          </div>
-        `;
+        document.getElementById('version-list').innerHTML = `<div class="empty-state">Ошибка загрузки. <br><br><a href="https://github.com/${REPO_OWNER}/${REPO_NAME}/releases" target="_blank" style="color: var(--mint);">Перейти на GitHub →</a></div>`;
       }
     }
 
