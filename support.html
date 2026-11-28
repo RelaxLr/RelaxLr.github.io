@@ -33,8 +33,6 @@
 
   /* --- ОСНОВНОЙ ИНТЕРФЕЙС --- */
   .app-container { display: none; width: 100%; max-width: 1000px; height: 85vh; gap: 20px; }
-  
-  /* Сайдбар (слева на ПК, сверху на телефоне) */
   .sidebar { width: 250px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
   .user-info { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
   .user-info h3 { color: var(--mint); font-size: 18px; margin-bottom: 4px; }
@@ -42,25 +40,38 @@
   .nav-btn { background: transparent; border: none; color: var(--text-muted); padding: 12px 16px; text-align: left; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: 0.2s; font-size: 14px; display: flex; align-items: center; gap: 8px; }
   .nav-btn:hover, .nav-btn.active { background: rgba(94, 234, 212, 0.1); color: var(--mint); }
 
-  /* Контент */
   .main-area { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; padding: 40px; }
   
   /* Форма идеи */
-  .idea-form textarea { width: 100%; height: 150px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: white; resize: vertical; margin-bottom: 20px; outline: none; font-size: 15px; font-family: 'Inter', sans-serif; }
+  .idea-form { display: flex; flex-direction: column; }
+  .idea-form textarea { width: 100%; height: 150px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: white; resize: none; margin-bottom: 8px; outline: none; font-size: 15px; font-family: 'Inter', sans-serif; }
   .idea-form textarea:focus { border-color: var(--mint); }
+  .char-count { font-size: 12px; color: var(--text-muted); text-align: right; margin-bottom: 16px; }
+  .char-count span { color: var(--mint); font-weight: 600; }
+  .char-count.error span { color: var(--danger); }
+  
   .limit-text { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
   .timer-text { color: var(--mint); font-weight: 700; }
   .timer-text.expired { color: var(--danger); }
 
   /* Админка */
   .admin-panel { display: none; flex-direction: column; height: 100%; }
-  .admin-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-  .idea-card { background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .admin-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin-top: 20px; padding-right: 5px; }
+  .idea-card { background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+  .idea-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .idea-content h4 { color: var(--mint); font-size: 14px; margin-bottom: 6px; }
   .idea-content p { font-size: 15px; line-height: 1.5; word-break: break-word; }
-  .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; white-space: nowrap; }
-  .btn-delete:hover { background: var(--danger); color: white; }
   
+  .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; white-space: nowrap; font-size: 13px; }
+  .btn-delete:hover { background: var(--danger); color: white; }
+
+  /* Блок ответа */
+  .admin-reply-box { margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border); display: flex; gap: 10px; }
+  .admin-reply-box input { flex: 1; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; font-size: 14px; }
+  .admin-reply-box input:focus { border-color: var(--mint); }
+  .btn-reply { background: var(--mint); color: #000; border: none; padding: 0 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s; }
+  .btn-reply:hover { background: #2dd4bf; }
+
   .hidden { display: none !important; }
   .empty-text { color: var(--text-muted); text-align: center; margin-top: 20px; }
 
@@ -75,8 +86,10 @@
     .user-info button { margin-top: 0 !important; font-size: 13px !important; margin-left: 10px !important; }
     .nav-btn { margin-bottom: 0; padding: 8px 12px; font-size: 13px; }
     .main-area { padding: 20px; min-height: 500px; }
-    .idea-card { flex-direction: column; }
+    .idea-top { flex-direction: column; }
     .btn-delete { width: 100%; text-align: center; }
+    .admin-reply-box { flex-direction: column; }
+    .btn-reply { padding: 10px; }
   }
 </style>
 </head>
@@ -124,7 +137,8 @@
           <div class="limit-text" id="timer-container">
             Статус: <span class="timer-text" id="timer-text">Можно отправить</span>
           </div>
-          <textarea id="suggest-input" placeholder="Например: Добавьте поддержку модов для Forge 1.20..."></textarea>
+          <textarea id="suggest-input" placeholder="Например: Добавьте поддержку модов для Forge 1.20..." maxlength="750" oninput="updateCharCount()"></textarea>
+          <div class="char-count" id="char-count-text">0 / <span>750</span></div>
           <button class="btn" onclick="sendIdea()" id="submit-idea-btn" style="max-width: 200px;">Отправить идею</button>
         </div>
       </div>
@@ -132,7 +146,7 @@
       <!-- Вкладка админки -->
       <div id="tab-admin" class="admin-panel">
         <h2>Идеи от игроков</h2>
-        <p style="color: var(--text-muted);">Нажми «Очистить», чтобы удалить идею.</p>
+        <p style="color: var(--text-muted);">Отвечай на идеи или удаляй их.</p>
         <div class="admin-list" id="admin-ideas-list"></div>
       </div>
     </div>
@@ -141,7 +155,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, query, where, onSnapshot, doc, setDoc, getDoc, serverTimestamp, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, query, where, onSnapshot, doc, setDoc, getDoc, serverTimestamp, getDocs, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAbfmuH9BkF7j49J6CDd1tMIcmRFDWcRW4",
@@ -164,7 +178,20 @@
     let isLoginMode = true;
     let timerInterval = null;
 
-    // Переключение Вход/Регистрация
+    // Счетчик символов
+    window.updateCharCount = function() {
+      const input = document.getElementById('suggest-input');
+      const countText = document.getElementById('char-count-text');
+      const currentLength = input.value.length;
+      
+      countText.innerHTML = `${currentLength} / <span>750</span>`;
+      if (currentLength >= 750) {
+        countText.classList.add('error');
+      } else {
+        countText.classList.remove('error');
+      }
+    };
+
     window.toggleAuthMode = function() {
       isLoginMode = !isLoginMode;
       document.getElementById('auth-title').textContent = isLoginMode ? 'Вход в Relax' : 'Регистрация';
@@ -174,7 +201,6 @@
       document.getElementById('auth-error').style.display = 'none';
     };
 
-    // Вход / Регистрация
     window.handleAuth = async function() {
       const loginVal = document.getElementById('login-input').value.trim();
       const passVal = document.getElementById('password-input').value;
@@ -217,7 +243,6 @@
       signOut(auth);
     };
 
-    // Следим за состоянием входа
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         currentUserId = user.uid;
@@ -234,7 +259,7 @@
           if (isAdmin) document.getElementById('admin-nav-btn').classList.remove('hidden');
           else document.getElementById('admin-nav-btn').classList.add('hidden');
           
-          checkCooldown(); // Проверяем таймер
+          checkCooldown();
         }
       } else {
         document.getElementById('auth-screen').style.display = 'block';
@@ -244,7 +269,6 @@
       }
     });
 
-    // Проверка 24-часового таймера
     async function checkCooldown() {
       if (!currentUserLogin) return;
       
@@ -254,17 +278,14 @@
       const btn = document.getElementById('submit-idea-btn');
       const textarea = document.getElementById('suggest-input');
       const timerText = document.getElementById('timer-text');
-      const timerContainer = document.getElementById('timer-container');
 
       if (querySnapshot.empty) {
-        // Идей нет - можно отправлять
         setFormEnabled(true);
         timerText.textContent = 'Можно отправить';
         timerText.classList.remove('expired');
         return;
       }
 
-      // Ищем самую последнюю идею
       let latestTimestamp = 0;
       querySnapshot.forEach(doc => {
         const t = doc.data().timestamp?.toMillis() || 0;
@@ -272,11 +293,10 @@
       });
 
       const now = Date.now();
-      const cooldown = 24 * 60 * 60 * 1000; // 24 часа в миллисекундах
+      const cooldown = 24 * 60 * 60 * 1000;
       const nextAllowedTime = latestTimestamp + cooldown;
 
       if (now < nextAllowedTime) {
-        // Таймер еще идет
         setFormEnabled(false);
         timerText.classList.add('expired');
         
@@ -298,7 +318,6 @@
           }
         }, 1000);
       } else {
-        // 24 часа прошли
         setFormEnabled(true);
         timerText.textContent = 'Можно отправить';
         timerText.classList.remove('expired');
@@ -322,28 +341,29 @@
       }
     }
 
-    // Отправка идеи
     window.sendIdea = async function() {
       const text = document.getElementById('suggest-input').value.trim();
       if (!text) return alert('Напиши идею!');
+      if (text.length > 750) return alert('Идея слишком длинная!');
 
       try {
         await addDoc(collection(db, "suggestions"), {
           user: currentUserLogin,
           userId: currentUserId,
           text: text,
-          timestamp: serverTimestamp() // Записываем точное время
+          reply: null, // Поле для ответа админа
+          timestamp: serverTimestamp()
         });
         
         document.getElementById('suggest-input').value = '';
+        updateCharCount();
         alert('Идея отправлена! Спасибо.');
-        checkCooldown(); // Включаем таймер
+        checkCooldown();
       } catch (e) {
         alert('Ошибка отправки: ' + e.message);
       }
     };
 
-    // Вкладки
     window.switchTab = function(tab) {
       document.getElementById('tab-suggest').style.display = 'none';
       document.getElementById('tab-admin').style.display = 'none';
@@ -361,7 +381,7 @@
       }
     };
 
-    // Админка
+    // Админка с ответами
     function loadAdminIdeas() {
       const list = document.getElementById('admin-ideas-list');
       list.innerHTML = 'Загрузка...';
@@ -378,17 +398,46 @@
           const idea = docSnap.data();
           const card = document.createElement('div');
           card.className = 'idea-card';
+          
+          let replyHtml = '';
+          if (idea.reply) {
+            replyHtml = `<div style="color: var(--mint); font-size: 13px; margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--mint);">Твой ответ: ${idea.reply}</div>`;
+          }
+
           card.innerHTML = `
-            <div class="idea-content">
-              <h4>От: ${idea.user}</h4>
-              <p>${idea.text}</p>
+            <div class="idea-top">
+              <div class="idea-content">
+                <h4>От: ${idea.user}</h4>
+                <p>${idea.text}</p>
+                ${replyHtml}
+              </div>
+              <button class="btn-delete" onclick="deleteIdea('${docSnap.id}')">Очистить</button>
             </div>
-            <button class="btn-delete" onclick="deleteIdea('${docSnap.id}')">Очистить</button>
+            <div class="admin-reply-box">
+              <input type="text" id="reply-input-${docSnap.id}" placeholder="Написать ответ..." value="${idea.reply || ''}">
+              <button class="btn-reply" onclick="sendReply('${docSnap.id}')">Ответить</button>
+            </div>
           `;
           list.appendChild(card);
         });
       });
     }
+
+    // Отправка ответа
+    window.sendReply = async function(docId) {
+      const input = document.getElementById(`reply-input-${docId}`);
+      const replyText = input.value.trim();
+      if (!replyText) return alert('Напиши текст ответа!');
+
+      try {
+        await updateDoc(doc(db, "suggestions", docId), {
+          reply: replyText
+        });
+        alert('Ответ сохранен!');
+      } catch (e) {
+        alert('Ошибка отправки ответа: ' + e.message);
+      }
+    };
 
     window.deleteIdea = async function(docId) {
       if (!confirm('Удалить эту идею?')) return;
