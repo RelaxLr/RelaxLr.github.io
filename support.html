@@ -142,7 +142,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const ADMIN_LOGIN = 'cat0687';
+    const ADMIN_LOGIN = 'cat0687', 'relaxING';
     let currentUserLogin = null;
     let currentUserId = null;
     let isAdmin = false;
@@ -217,7 +217,7 @@
         
         if (userDoc.exists()) {
           currentUserLogin = userDoc.data().login;
-          isAdmin = (currentUserLogin === ADMIN_LOGIN);
+          isAdmin = ADMIN_LOGINS.includes(currentUserLogin);
           
           document.getElementById('auth-screen').style.display = 'none';
           document.getElementById('app-screen').style.display = 'flex';
