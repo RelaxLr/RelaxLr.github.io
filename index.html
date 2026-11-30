@@ -123,6 +123,17 @@
   }
   .btn-secondary:hover { border-color: var(--text-muted); background: rgba(255,255,255,0.02); }
 
+  /* Подсказка для Arch Linux */
+  .arch-hint {
+    flex-basis: 100%; display: none; align-items: center; justify-content: center;
+    gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--text-muted); margin-top: 2px;
+  }
+  .arch-hint code {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+    padding: 4px 10px; color: var(--text-main);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px;
+  }
+
   .meta-info { font-size: 13px; color: var(--text-muted); margin-bottom: 60px; }
   .meta-info strong { color: var(--text-main); font-weight: 600; }
   .meta-info span { margin: 0 8px; opacity: 0.3; }
@@ -318,6 +329,15 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg>
         .deb пакет
       </a>
+      <a href="#" id="btn-linux-pacman" class="btn-secondary skeleton" title="Пакет для Arch Linux и производных (Manjaro, EndeavourOS)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3 6.5 3.6L12 11.5 5.5 7.9 12 4.3zM5 9.6l6 3.3v6.5l-6-3.3V9.6zm8 9.8v-6.5l6-3.3v6.5l-6 3.3z"/></svg>
+        Arch (.pacman)
+      </a>
+
+      <div class="arch-hint" id="arch-hint">
+        <span>Arch Linux:</span>
+        <code id="arch-command">sudo pacman -U Relax-Launcher-arch-&lt;version&gt;.pacman</code>
+      </div>
     </div>
 
     <!-- Инфо о размере и версии -->
@@ -487,8 +507,8 @@
         const rDate = formatDate(release.published_at);
         const isLatest = index === 0;
         
-        let mainFile = '#', altFile = '#';
-        let mainName = '', altName = '';
+        let mainFile = '#', altFile = '#', pacFile = '#';
+        let mainName = '', altName = '', pacName = 'Arch';
         let hasFile = false;
 
         release.assets.forEach(asset => {
@@ -500,6 +520,7 @@
           } else if (os === 'linux') {
             if (name.includes('linux') && name.endsWith('.appimage')) { mainFile = asset.browser_download_url; mainName = 'AppImage'; hasFile = true; }
             if (name.includes('linux') && name.endsWith('.deb')) { altFile = asset.browser_download_url; altName = '.deb'; hasFile = true; }
+            if (name.endsWith('.pacman')) { pacFile = asset.browser_download_url; pacName = 'Arch'; hasFile = true; }
           }
         });
 
@@ -524,6 +545,7 @@
               ${changelogBtn}
               ${mainFile !== '#' ? `<a href="${mainFile}" class="btn-version"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> ${mainName}</a>` : ''}
               ${altFile !== '#' ? `<a href="${altFile}" class="btn-version"><svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z"/></svg> ${altName}</a>` : ''}
+              ${pacFile !== '#' ? `<a href="${pacFile}" class="btn-version"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3 6.5 3.6L12 11.5 5.5 7.9 12 4.3zM5 9.6l6 3.3v6.5l-6-3.3V9.6zm8 9.8v-6.5l6-3.3v6.5l-6 3.3z"/></svg> ${pacName}</a>` : ''}
             </div>
           </div>
         `;
@@ -555,7 +577,7 @@
         document.getElementById('hero-badge').classList.remove('skeleton');
 
         let winSetup = '#', winPortable = '#';
-        let linuxAppImage = '#', linuxDeb = '#';
+        let linuxAppImage = '#', linuxDeb = '#', linuxPacman = '#';
 
         latest.assets.forEach(asset => {
           const name = asset.name.toLowerCase();
@@ -566,6 +588,7 @@
           
           if (name.includes('linux') && name.endsWith('.appimage')) linuxAppImage = asset.browser_download_url;
           if (name.includes('linux') && name.endsWith('.deb')) linuxDeb = asset.browser_download_url;
+          if (name.endsWith('.pacman')) linuxPacman = asset.browser_download_url;
         });
 
         const btnSetup = document.getElementById('btn-setup');
@@ -583,6 +606,20 @@
         const btnLinuxDeb = document.getElementById('btn-linux-deb');
         btnLinuxDeb.href = linuxDeb;
         if(linuxDeb === '#') btnLinuxDeb.style.display = 'none'; else { btnLinuxDeb.style.display = 'flex'; btnLinuxDeb.classList.remove('skeleton'); }
+
+        // Arch Linux: кнопка и команда появляются, только когда в релизе есть .pacman
+        const btnLinuxPacman = document.getElementById('btn-linux-pacman');
+        btnLinuxPacman.href = linuxPacman;
+        const archHint = document.getElementById('arch-hint');
+        if(linuxPacman === '#') {
+          btnLinuxPacman.style.display = 'none';
+          archHint.style.display = 'none';
+        } else {
+          btnLinuxPacman.style.display = 'flex';
+          btnLinuxPacman.classList.remove('skeleton');
+          document.getElementById('arch-command').textContent = `sudo pacman -U Relax-Launcher-arch-${version}.pacman`;
+          archHint.style.display = 'flex';
+        }
 
         updateMetaInfo();
         switchTab('win');
