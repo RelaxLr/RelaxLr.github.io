@@ -77,15 +77,6 @@
   .meta-info strong { color: var(--text-main); font-weight: 600; }
   .meta-info span { margin: 0 8px; opacity: 0.3; }
 
-  .packs-section { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; width: 100%; }
-  .packs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .pack-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 8px; transition: .2s; }
-  .pack-card:hover { border-color: rgba(94,234,212,.35); transform: translateY(-2px); }
-  .pack-card h3 { font-size: 17px; font-weight: 700; }
-  .pack-meta { font-size: 12px; color: var(--text-muted); }
-  .pack-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-  .pack-card .btn-version { align-self: flex-start; margin-top: 6px; }
-
   .versions-section { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; width: 100%; }
   .section-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
   .section-head h2 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
@@ -138,7 +129,6 @@
     nav { display: none; }
     .hero h1 { font-size: 38px; }
     .features-grid { grid-template-columns: 1fr; }
-    .packs-grid { grid-template-columns: 1fr; }
     .download-group { flex-direction: column; width: 100%; max-width: 300px; }
     .version-item { flex-direction: column; gap: 14px; align-items: flex-start; }
     .version-actions { width: 100%; }
@@ -167,13 +157,13 @@
   </div>
   <nav>
     <a href="#features">Возможности</a>
-    <a href="#packs">Сборки</a>
+    <a href="modpacks.html">Сборки</a>
     <a href="#versions">Версии</a>
     <a href="https://github.com/veer47194-design/relax-launcher" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <div class="header-actions">
     <a href="support.html" class="btn-h support-btn">Поддержка</a>
-    <a href="#packs" class="btn-h dev-btn">Сборка разработчиков</a>
+    <a href="modpacks.html" class="btn-h dev-btn">Сборки</a>
     <a href="https://www.donationalerts.com/r/cat0687" class="btn-h donate-btn" target="_blank" rel="noopener">Донат</a>
     <a href="https://www.tiktok.com/@relax.laucher" target="_blank" rel="noopener" class="btn-h">TikTok</a>
     <a href="https://discord.gg/" target="_blank" rel="noopener" class="btn-h discord-btn">Discord</a>
@@ -209,19 +199,6 @@
 
   <div class="meta-info" id="meta-info">
     <strong>v0.0.0</strong> <span>|</span> <strong>~0 МБ</strong> <span>|</span> Выберите ОС
-  </div>
-</section>
-
-<!-- СБОРКИ -->
-<section class="packs-section" id="packs">
-  <div class="section-head">
-    <div>
-      <h2>Сборки разработчиков</h2>
-      <p>Готовые сборки Fabric в формате <code>.mrpack</code> — установка в один клик.</p>
-    </div>
-  </div>
-  <div class="packs-grid" id="packs-grid">
-    <div class="empty-state">Загрузка сборок...</div>
   </div>
 </section>
 
@@ -278,9 +255,6 @@
 <script>
   const REPO_OWNER = 'veer47194-design';
   const REPO_NAME = 'relax-launcher';
-  const DONATE_URL = 'https://www.donationalerts.com/r/cat0687';
-  const PACKS_DIR = 'modpacks';
-
   const changelogs = {};
   let allReleases = [];
   let currentOS = 'win';
@@ -347,50 +321,6 @@
     if (!has) list.innerHTML = `<div class="empty-state">Для этой ОС версий пока нет.</div>`;
   }
 
-  async function loadPacks() {
-    const grid = document.getElementById('packs-grid');
-    try {
-      let packs = null;
-      try {
-        const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${PACKS_DIR}/packs.json`);
-        if (r.ok) packs = await r.json();
-      } catch {}
-
-      if (!packs) {
-        const r = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${PACKS_DIR}`);
-        if (!r.ok) throw new Error('contents');
-        const files = await r.json();
-        packs = files.filter(f => f.name.toLowerCase().endsWith('.mrpack')).map(f => ({
-          file: f.name,
-          name: f.name.replace(/\.mrpack$/i, ''),
-          desc: '',
-          size: f.size,
-          url: f.download_url
-        }));
-      }
-
-      if (!packs.length) { grid.innerHTML = '<div class="empty-state">Сборок пока нет.</div>'; return; }
-
-      grid.innerHTML = '';
-      packs.forEach(p => {
-        const url = p.url || `https://github.com/${REPO_OWNER}/${REPO_NAME}/raw/main/${PACKS_DIR}/${p.file}`;
-        const size = p.size ? ` · ${formatBytes(p.size)}` : '';
-        const meta = [p.mc, p.loader].filter(Boolean).join(' · ') + size;
-        const card = document.createElement('div');
-        card.className = 'pack-card';
-        card.innerHTML = `
-          <h3>${p.name || p.file}</h3>
-          ${meta ? `<div class="pack-meta">${meta}</div>` : ''}
-          ${p.desc ? `<div class="pack-desc">${p.desc}</div>` : ''}
-          <a href="${url}" class="btn-version" target="_blank" rel="noopener">Скачать .mrpack</a>
-        `;
-        grid.appendChild(card);
-      });
-    } catch (e) {
-      grid.innerHTML = '<div class="empty-state">Не удалось загрузить сборки.</div>';
-    }
-  }
-
   async function fetchReleases() {
     try {
       const r = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=10`);
@@ -424,7 +354,7 @@
       document.getElementById('version-list').innerHTML = '<div class="empty-state">Ошибка загрузки.</div>';
     }
   }
-  document.addEventListener('DOMContentLoaded', () => { fetchReleases(); loadPacks(); });
+  document.addEventListener('DOMContentLoaded', fetchReleases);
 </script>
 </body>
 </html>
