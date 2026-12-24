@@ -3,445 +3,437 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Идеи — Relax Launcher</title>
+<title>Поддержка — Relax Launcher</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg-main: #0a0c0b;
-    --bg-card: #131715;
-    --mint: #5eead4;
-    --text-main: #e2e8f0;
-    --text-muted: #64748b;
-    --border: #1e2622;
-    --danger: #ef4444;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-  body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  :root { --bg-main:#0a0c0b; --bg-card:#131715; --mint:#5eead4; --text-main:#e2e8f0; --text-muted:#64748b; --border:#1e2622; --danger:#ef4444; --gold:#fbbf24; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+  body { background:var(--bg-main); color:var(--text-main); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); text-decoration:none; font-size:13px; font-weight:500; margin-bottom:18px; transition:.2s; }
+  .back-link:hover { color:var(--mint); }
+  .back-link svg { width:14px; height:14px; fill:currentColor; }
 
-  .back-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--text-muted); text-decoration: none;
-    font-size: 13px; font-weight: 500; margin-bottom: 18px;
-    transition: 0.2s;
-  }
-  .back-link:hover { color: var(--mint); }
-  .back-link svg { width: 14px; height: 14px; fill: currentColor; }
+  .auth-box { background:var(--bg-card); border:1px solid var(--border); padding:40px; border-radius:16px; width:100%; max-width:420px; }
+  .auth-box h2 { text-align:center; margin-bottom:24px; font-weight:700; }
+  .input-group { margin-bottom:16px; }
+  .input-group label { display:block; font-size:13px; color:var(--text-muted); margin-bottom:6px; }
+  .input-group input { width:100%; padding:12px; background:var(--bg-main); border:1px solid var(--border); border-radius:8px; color:white; outline:none; font-size:15px; }
+  .input-group input:focus { border-color:var(--mint); }
+  .btn { width:100%; padding:14px; background:var(--mint); color:#000; border:none; border-radius:8px; font-weight:700; cursor:pointer; margin-top:10px; transition:.2s; font-size:15px; }
+  .btn:hover { background:#2dd4bf; }
+  .auth-switch { text-align:center; margin-top:20px; font-size:14px; color:var(--text-muted); }
+  .auth-switch span { color:var(--mint); cursor:pointer; font-weight:600; }
+  .error-msg { color:var(--danger); font-size:13px; margin-top:10px; text-align:center; display:none; }
 
-  .auth-box { background: var(--bg-card); border: 1px solid var(--border); padding: 40px; border-radius: 16px; width: 100%; max-width: 400px; }
-  .auth-box h2 { text-align: center; margin-bottom: 24px; font-weight: 700; }
-  .input-group { margin-bottom: 16px; }
-  .input-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
-  .input-group input { width: 100%; padding: 12px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; font-size: 15px; }
-  .input-group input:focus { border-color: var(--mint); }
-  .btn { width: 100%; padding: 14px; background: var(--mint); color: #000; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; font-size: 15px; }
-  .btn:hover { background: #2dd4bf; }
-  .auth-switch { text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); }
-  .auth-switch span { color: var(--mint); cursor: pointer; font-weight: 600; }
-  .error-msg { color: var(--danger); font-size: 13px; margin-top: 10px; text-align: center; display: none; }
+  .app-container { display:none; width:100%; max-width:1050px; height:85vh; gap:20px; }
+  .sidebar { width:260px; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:20px; display:flex; flex-direction:column; }
+  .user-info { text-align:center; margin-bottom:24px; padding-bottom:18px; border-bottom:1px solid var(--border); }
+  .avatar { width:56px; height:56px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:#000; }
+  .user-info h3 { color:var(--mint); font-size:16px; margin-bottom:2px; }
+  .user-info span { font-size:12px; color:var(--text-muted); }
+  .nav-btn { background:transparent; border:none; color:var(--text-muted); padding:12px 16px; text-align:left; border-radius:8px; font-weight:600; cursor:pointer; margin-bottom:8px; transition:.2s; font-size:14px; display:flex; align-items:center; gap:8px; }
+  .nav-btn:hover, .nav-btn.active { background:rgba(94,234,212,.1); color:var(--mint); }
+  .sidebar .back-link { margin-top:auto; margin-bottom:0; }
 
-  .app-container { display: none; width: 100%; max-width: 1000px; height: 85vh; gap: 20px; }
-  .sidebar { width: 250px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
-  .user-info { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-  .user-info h3 { color: var(--mint); font-size: 18px; margin-bottom: 4px; }
-  .user-info span { font-size: 12px; color: var(--text-muted); }
-  .nav-btn { background: transparent; border: none; color: var(--text-muted); padding: 12px 16px; text-align: left; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: 0.2s; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-  .nav-btn:hover, .nav-btn.active { background: rgba(94, 234, 212, 0.1); color: var(--mint); }
-  .sidebar .back-link { margin-top: auto; margin-bottom: 0; }
-  .main-area { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; padding: 40px; }
+  .main-area { flex:1; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; display:flex; flex-direction:column; overflow:hidden; padding:32px; }
+  .panel { display:none; flex-direction:column; height:100%; }
+  .panel.active { display:flex; }
 
-  .idea-form { display: flex; flex-direction: column; }
-  .idea-form textarea { width: 100%; height: 150px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; padding: 16px; color: white; resize: none; margin-bottom: 8px; outline: none; font-size: 15px; font-family: 'Inter', sans-serif; }
-  .idea-form textarea:focus { border-color: var(--mint); }
-  .char-count { font-size: 12px; color: var(--text-muted); text-align: right; margin-bottom: 16px; }
-  .char-count span { color: var(--mint); font-weight: 600; }
-  .char-count.error span { color: var(--danger); }
-  .limit-text { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
-  .timer-text { color: var(--mint); font-weight: 700; }
-  .timer-text.expired { color: var(--danger); }
+  .idea-form { display:flex; flex-direction:column; }
+  .idea-form textarea { width:100%; height:130px; background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:16px; color:white; resize:none; margin-bottom:8px; outline:none; font-size:15px; }
+  .idea-form textarea:focus { border-color:var(--mint); }
+  .char-count { font-size:12px; color:var(--text-muted); text-align:right; margin-bottom:14px; }
+  .char-count span { color:var(--mint); font-weight:600; }
+  .char-count.error span { color:var(--danger); }
+  .limit-text { font-size:14px; color:var(--text-muted); margin-bottom:10px; }
+  .timer-text { color:var(--mint); font-weight:700; }
+  .timer-text.expired { color:var(--danger); }
 
-  .admin-panel { display: none; flex-direction: column; height: 100%; }
-  .admin-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; margin-top: 20px; padding-right: 5px; }
-  .idea-card { background: var(--bg-main); padding: 20px; border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
-  .idea-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .idea-content h4 { color: var(--mint); font-size: 14px; margin-bottom: 6px; }
-  .idea-content p { font-size: 15px; line-height: 1.5; word-break: break-word; }
-  .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; white-space: nowrap; font-size: 13px; }
-  .btn-delete:hover { background: var(--danger); color: white; }
-  .admin-reply-box { margin-top: 10px; padding-top: 16px; border-top: 1px dashed var(--border); display: flex; gap: 10px; }
-  .admin-reply-box input { flex: 1; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; color: white; outline: none; font-size: 14px; }
-  .admin-reply-box input:focus { border-color: var(--mint); }
-  .btn-reply { background: var(--mint); color: #000; border: none; padding: 0 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; transition: 0.2s; }
-  .btn-reply:hover { background: #2dd4bf; }
-  .hidden { display: none !important; }
-  .empty-text { color: var(--text-muted); text-align: center; margin-top: 20px; }
+  .admin-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:14px; margin-top:16px; padding-right:4px; }
+  .idea-card { background:var(--bg-main); padding:18px; border-radius:12px; border:1px solid var(--border); }
+  .idea-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .idea-head .avatar { width:36px; height:36px; font-size:14px; margin:0; }
+  .idea-head .name { font-weight:700; color:var(--mint); font-size:14px; }
+  .idea-head .time { font-size:11px; color:var(--text-muted); margin-left:auto; }
+  .idea-text { font-size:15px; line-height:1.5; word-break:break-word; margin-bottom:8px; }
+  .idea-reply { font-size:13px; color:var(--mint); border-left:2px solid var(--mint); padding-left:10px; margin-top:8px; }
+  .idea-actions { display:flex; gap:8px; margin-top:10px; }
+  .btn-delete { background:rgba(239,68,68,.1); color:var(--danger); border:1px solid rgba(239,68,68,.3); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600; font-size:12px; }
+  .btn-delete:hover { background:var(--danger); color:#fff; }
+  .reply-row { display:flex; gap:8px; margin-top:10px; }
+  .reply-row input { flex:1; padding:8px 12px; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; color:#fff; outline:none; font-size:13px; }
+  .reply-row input:focus { border-color:var(--mint); }
+  .btn-reply { background:var(--mint); color:#000; border:none; padding:0 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
 
-  @media (max-width: 768px) {
-    body { display: block; padding: 10px; }
-    .app-container { display: block; height: auto; }
-    .sidebar { width: 100%; margin-bottom: 16px; padding: 16px; display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .user-info { margin-bottom: 0; padding-bottom: 0; border-bottom: none; display: flex; align-items: center; gap: 10px; text-align: left; }
-    .user-info h3 { margin-bottom: 0; font-size: 16px; }
-    .user-info span { display: none; }
-    .user-info button { margin-top: 0 !important; font-size: 13px !important; margin-left: 10px !important; }
-    .nav-btn { margin-bottom: 0; padding: 8px 12px; font-size: 13px; }
-    .sidebar .back-link { width: 100%; margin-top: 10px; }
-    .main-area { padding: 20px; min-height: 500px; }
-    .idea-top { flex-direction: column; }
-    .btn-delete { width: 100%; text-align: center; }
-    .admin-reply-box { flex-direction: column; }
-    .btn-reply { padding: 10px; }
+  /* Оценки */
+  .stars { display:flex; gap:6px; margin-bottom:12px; }
+  .star { font-size:28px; cursor:pointer; color:#334155; transition:.15s; user-select:none; }
+  .star.active, .star:hover { color:var(--gold); }
+  .rating-summary { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .rating-big { font-size:32px; font-weight:800; color:var(--gold); }
+  .rating-meta { font-size:13px; color:var(--text-muted); }
+  .review-item { background:var(--bg-main); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; }
+  .review-stars { color:var(--gold); font-size:14px; margin-bottom:4px; }
+  .empty-text { color:var(--text-muted); text-align:center; margin-top:20px; }
+  .hidden { display:none !important; }
+
+  @media (max-width:768px) {
+    body { display:block; padding:10px; }
+    .app-container { display:block; height:auto; }
+    .sidebar { width:100%; margin-bottom:16px; padding:16px; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .user-info { margin-bottom:0; padding-bottom:0; border-bottom:none; display:flex; align-items:center; gap:10px; text-align:left; }
+    .user-info h3 { margin-bottom:0; font-size:15px; }
+    .user-info span { display:none; }
+    .avatar { margin:0; width:40px; height:40px; font-size:15px; }
+    .nav-btn { margin-bottom:0; padding:8px 10px; font-size:12px; }
+    .main-area { padding:18px; min-height:500px; }
+    .sidebar .back-link { width:100%; margin-top:10px; }
   }
 </style>
 </head>
 <body>
 
-  <!-- ОКНО АВТОРИЗАЦИИ -->
-  <div class="auth-box" id="auth-screen">
+<div class="auth-box" id="auth-screen">
+  <a class="back-link" href="index.html">
+    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    На главную
+  </a>
+  <h2 id="auth-title">Вход в Relax</h2>
+  <div class="input-group">
+    <label>Логин (только англ.)</label>
+    <input type="text" id="login-input" placeholder="nickname">
+  </div>
+  <div class="input-group">
+    <label>Пароль (мин. 6 символов)</label>
+    <input type="password" id="password-input" placeholder="••••••••">
+  </div>
+  <button class="btn" onclick="handleAuth()" id="auth-btn">Войти</button>
+  <div class="auth-switch">
+    <span id="switch-text">Нет аккаунта?</span>
+    <span onclick="toggleAuthMode()" id="switch-action">Зарегистрироваться</span>
+  </div>
+  <div class="error-msg" id="auth-error"></div>
+</div>
+
+<div class="app-container" id="app-screen">
+  <div class="sidebar">
+    <div class="user-info">
+      <div class="avatar" id="user-avatar">U</div>
+      <h3 id="display-username">User</h3>
+      <span>Игрок</span>
+      <button onclick="logout()" style="background:none; border:none; color:var(--danger); cursor:pointer; font-size:12px; margin-top:6px;">Выйти</button>
+    </div>
+    <button class="nav-btn active" onclick="switchTab('suggest')" id="nav-suggest">💡 Идеи</button>
+    <button class="nav-btn" onclick="switchTab('rate')" id="nav-rate">⭐ Оценки</button>
+    <button class="nav-btn hidden" id="admin-nav-btn" onclick="switchTab('admin')" style="color:var(--danger);">👑 Админка</button>
     <a class="back-link" href="index.html">
       <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
       На главную
     </a>
-    <h2 id="auth-title">Вход в Relax</h2>
-    <div class="input-group">
-      <label>Логин (только англ.)</label>
-      <input type="text" id="login-input" placeholder="nickname">
-    </div>
-    <div class="input-group">
-      <label>Пароль (мин. 6 символов)</label>
-      <input type="password" id="password-input" placeholder="••••••••">
-    </div>
-    <button class="btn" onclick="handleAuth()" id="auth-btn">Войти</button>
-    
-    <div class="auth-switch">
-      <span id="switch-text">Нет аккаунта?</span> 
-      <span onclick="toggleAuthMode()" id="switch-action">Зарегистрироваться</span>
-    </div>
-    <div class="error-msg" id="auth-error"></div>
   </div>
 
-  <!-- ИНТЕРФЕЙС САЙТА -->
-  <div class="app-container" id="app-screen">
-    <div class="sidebar">
-      <div class="user-info">
-        <h3 id="display-username">User</h3>
-        <span>Игрок</span>
-        <button onclick="logout()" style="background: none; border: none; color: var(--danger); cursor: pointer; font-size: 12px; margin-top: 8px;">Выйти</button>
+  <div class="main-area">
+    <!-- Идеи -->
+    <div class="panel active" id="tab-suggest">
+      <h2 style="margin-bottom:8px;">Что добавить в лаунчер?</h2>
+      <p style="color:var(--text-muted); margin-bottom:18px;">Напиши свою идею. Можно отправить 1 идею раз в 24 часа.</p>
+      <div class="idea-form">
+        <div class="limit-text">Статус: <span class="timer-text" id="timer-text">Можно отправить</span></div>
+        <textarea id="suggest-input" placeholder="Например: Добавьте поддержку модов для Forge 1.20..." maxlength="750" oninput="updateCharCount()"></textarea>
+        <div class="char-count" id="char-count-text">0 / <span>750</span></div>
+        <button class="btn" onclick="sendIdea()" id="submit-idea-btn" style="max-width:200px;">Отправить идею</button>
       </div>
-      <button class="nav-btn active" onclick="switchTab('suggest')" id="nav-suggest">💡 Идеи</button>
-      <button class="nav-btn hidden" id="admin-nav-btn" onclick="switchTab('admin')" style="color: var(--danger);">👑 Админка</button>
-      <a class="back-link" href="index.html">
-        <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-        На главную
-      </a>
     </div>
 
-    <div class="main-area">
-      <div id="tab-suggest" style="display: block;">
-        <h2 style="margin-bottom: 10px;">Что добавить в лаунчер?</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px;">Напиши свою идею. Ты можешь отправить 1 идею раз в 24 часа.</p>
-        
-        <div class="idea-form">
-          <div class="limit-text" id="timer-container">
-            Статус: <span class="timer-text" id="timer-text">Можно отправить</span>
-          </div>
-          <textarea id="suggest-input" placeholder="Например: Добавьте поддержку модов для Forge 1.20..." maxlength="750" oninput="updateCharCount()"></textarea>
-          <div class="char-count" id="char-count-text">0 / <span>750</span></div>
-          <button class="btn" onclick="sendIdea()" id="submit-idea-btn" style="max-width: 200px;">Отправить идею</button>
-        </div>
+    <!-- Оценки -->
+    <div class="panel" id="tab-rate">
+      <h2 style="margin-bottom:8px;">Оцени Relax Launcher</h2>
+      <p style="color:var(--text-muted); margin-bottom:16px;">Поставь звёзды и напиши отзыв. Один отзыв — один раз.</p>
+      <div class="rating-summary">
+        <div class="rating-big" id="avg-rating">—</div>
+        <div class="rating-meta"><span id="rating-count">0</span> оценок</div>
       </div>
+      <div class="stars" id="star-picker">
+        <span class="star" data-v="1">★</span>
+        <span class="star" data-v="2">★</span>
+        <span class="star" data-v="3">★</span>
+        <span class="star" data-v="4">★</span>
+        <span class="star" data-v="5">★</span>
+      </div>
+      <textarea id="review-input" placeholder="Расскажи, что понравилось/что улучшить..." maxlength="500" style="width:100%; height:100px; background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:14px; color:#fff; resize:none; outline:none; margin-bottom:10px;"></textarea>
+      <button class="btn" onclick="sendReview()" id="submit-review-btn" style="max-width:220px;">Отправить оценку</button>
+      <div id="review-status" class="empty-text" style="margin-top:12px;"></div>
+    </div>
 
-      <div id="tab-admin" class="admin-panel">
-        <h2>Идеи от игроков</h2>
-        <p style="color: var(--text-muted);">Отвечай на идеи или удаляй их.</p>
-        <div class="admin-list" id="admin-ideas-list"></div>
-      </div>
+    <!-- Админка -->
+    <div class="panel" id="tab-admin">
+      <h2>Идеи от игроков</h2>
+      <p style="color:var(--text-muted);">Отвечай на идеи или удаляй их.</p>
+      <div class="admin-list" id="admin-ideas-list"></div>
     </div>
   </div>
+</div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, query, where, onSnapshot, doc, setDoc, getDoc, serverTimestamp, getDocs, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, onSnapshot, doc, setDoc, getDoc, serverTimestamp, getDocs, deleteDoc, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyAbfmuH9BkF7j49J6CDd1tMIcmRFDWcRW4",
-      authDomain: "relaxlauncher.firebaseapp.com",
-      projectId: "relaxlauncher",
-      storageBucket: "relaxlauncher.firebasestorage.app",
-      messagingSenderId: "45720007441",
-      appId: "1:45720007441:web:2b0784358fe25696ae12b0",
-      measurementId: "G-GRVXPNB1WF"
-    };
+const firebaseConfig = {
+  apiKey: "AIzaSyAbfmuH9BkF7j49J6CDd1tMIcmRFDWcRW4",
+  authDomain: "relaxlauncher.firebaseapp.com",
+  projectId: "relaxlauncher",
+  storageBucket: "relaxlauncher.firebasestorage.app",
+  messagingSenderId: "45720007441",
+  appId: "1:45720007441:web:2b0784358fe25696ae12b0",
+  measurementId: "G-GRVXPNB1WF"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+const ADMIN_LOGIN = 'cat0687';
+let currentUserLogin = null, currentUserId = null, isAdmin = false, isLoginMode = true, timerInterval = null;
+let selectedStars = 0;
 
-    const ADMIN_LOGIN = 'cat0687';
-    let currentUserLogin = null;
-    let currentUserId = null;
-    let isAdmin = false;
-    let isLoginMode = true;
-    let timerInterval = null;
+// цвет аватара по нику (как в Discord)
+function avatarColor(name) {
+  const colors = ['#f87171','#fb923c','#fbbf24','#a3e635','#34d399','#2dd4bf','#38bdf8','#818cf8','#a78bfa','#f472b6'];
+  let hash = 0; for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return colors[Math.abs(hash) % colors.length];
+}
+function setAvatar(el, name) {
+  el.textContent = name ? name[0].toUpperCase() : '?';
+  el.style.background = avatarColor(name || '?');
+}
 
-    window.updateCharCount = function() {
-      const input = document.getElementById('suggest-input');
-      const countText = document.getElementById('char-count-text');
-      const currentLength = input.value.length;
-      countText.innerHTML = `${currentLength} / <span>750</span>`;
-      if (currentLength >= 750) countText.classList.add('error');
-      else countText.classList.remove('error');
-    };
+// --- получение IP (для 1 аккаунта на IP) ---
+async function getIp() {
+  try {
+    const r = await fetch('https://api.ipify.org?format=json');
+    const j = await r.json();
+    return j.ip || 'unknown';
+  } catch { return 'unknown'; }
+}
 
-    window.toggleAuthMode = function() {
-      isLoginMode = !isLoginMode;
-      document.getElementById('auth-title').textContent = isLoginMode ? 'Вход в Relax' : 'Регистрация';
-      document.getElementById('auth-btn').textContent = isLoginMode ? 'Войти' : 'Создать аккаунт';
-      document.getElementById('switch-text').textContent = isLoginMode ? 'Нет аккаунта?' : 'Уже есть аккаунт?';
-      document.getElementById('switch-action').textContent = isLoginMode ? 'Зарегистрироваться' : 'Войти';
-      document.getElementById('auth-error').style.display = 'none';
-    };
+window.updateCharCount = function() {
+  const input = document.getElementById('suggest-input');
+  const countText = document.getElementById('char-count-text');
+  const l = input.value.length;
+  countText.innerHTML = `${l} / <span>750</span>`;
+  countText.classList.toggle('error', l >= 750);
+};
 
-    window.handleAuth = async function() {
-      const loginVal = document.getElementById('login-input').value.trim();
-      const passVal = document.getElementById('password-input').value;
-      const errorMsg = document.getElementById('auth-error');
-      errorMsg.style.display = 'none';
+window.toggleAuthMode = function() {
+  isLoginMode = !isLoginMode;
+  document.getElementById('auth-title').textContent = isLoginMode ? 'Вход в Relax' : 'Регистрация';
+  document.getElementById('auth-btn').textContent = isLoginMode ? 'Войти' : 'Создать аккаунт';
+  document.getElementById('switch-text').textContent = isLoginMode ? 'Нет аккаунта?' : 'Уже есть аккаунт?';
+  document.getElementById('switch-action').textContent = isLoginMode ? 'Зарегистрироваться' : 'Войти';
+  document.getElementById('auth-error').style.display = 'none';
+};
 
-      if (!/^[a-zA-Z0-9]+$/.test(loginVal)) {
-        errorMsg.textContent = 'Логин только на английском!';
-        errorMsg.style.display = 'block';
-        return;
-      }
-      if (passVal.length < 6) {
-        errorMsg.textContent = 'Пароль минимум 6 символов!';
-        errorMsg.style.display = 'block';
-        return;
-      }
+window.handleAuth = async function() {
+  const loginVal = document.getElementById('login-input').value.trim();
+  const passVal = document.getElementById('password-input').value;
+  const errorMsg = document.getElementById('auth-error');
+  errorMsg.style.display = 'none';
 
-      const email = `${loginVal.toLowerCase()}@relax.local`;
+  if (!/^[a-zA-Z0-9_]+$/.test(loginVal)) { errorMsg.textContent = 'Логин только англ., цифры и _'; errorMsg.style.display = 'block'; return; }
+  if (passVal.length < 6) { errorMsg.textContent = 'Пароль минимум 6 символов!'; errorMsg.style.display = 'block'; return; }
 
-      try {
-        if (isLoginMode) {
-          await signInWithEmailAndPassword(auth, email, passVal);
-        } else {
-          const userCredential = await createUserWithEmailAndPassword(auth, email, passVal);
-          await setDoc(doc(db, "users", userCredential.user.uid), {
-            login: loginVal,
-            createdAt: serverTimestamp()
-          });
-        }
-      } catch (error) {
-        if (error.code === 'auth/email-already-in-use') errorMsg.textContent = 'Этот ник уже занят!';
-        else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') errorMsg.textContent = 'Неверный логин или пароль';
-        else if (error.code === 'auth/user-not-found') errorMsg.textContent = 'Аккаунт не найден. Зарегистрируйтесь.';
-        else errorMsg.textContent = 'Ошибка: ' + error.message;
-        errorMsg.style.display = 'block';
-      }
-    };
+  const email = `${loginVal.toLowerCase()}@relax.local`;
 
-    window.logout = function() { signOut(auth); };
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        currentUserId = user.uid;
-        const userDoc = await getDoc(doc(db, "users", user.uid));
-        
-        if (userDoc.exists()) {
-          currentUserLogin = userDoc.data().login;
-          isAdmin = (currentUserLogin === ADMIN_LOGIN);
-          
-          document.getElementById('auth-screen').style.display = 'none';
-          document.getElementById('app-screen').style.display = 'flex';
-          document.getElementById('display-username').textContent = currentUserLogin;
-          
-          if (isAdmin) document.getElementById('admin-nav-btn').classList.remove('hidden');
-          else document.getElementById('admin-nav-btn').classList.add('hidden');
-          
-          checkCooldown();
-        }
-      } else {
-        document.getElementById('auth-screen').style.display = 'block';
-        document.getElementById('app-screen').style.display = 'none';
-        document.getElementById('password-input').value = '';
-        if(timerInterval) clearInterval(timerInterval);
-      }
-    });
-
-    async function checkCooldown() {
-      if (!currentUserLogin) return;
-      
-      const q = query(collection(db, "suggestions"), where("userId", "==", currentUserId));
-      const querySnapshot = await getDocs(q);
-      
-      const timerText = document.getElementById('timer-text');
-
-      if (querySnapshot.empty) {
-        setFormEnabled(true);
-        timerText.textContent = 'Можно отправить';
-        timerText.classList.remove('expired');
-        return;
-      }
-
-      let latestTimestamp = 0;
-      querySnapshot.forEach(doc => {
-        const t = doc.data().timestamp?.toMillis() || 0;
-        if (t > latestTimestamp) latestTimestamp = t;
-      });
-
-      const now = Date.now();
-      const cooldown = 24 * 60 * 60 * 1000;
-      const nextAllowedTime = latestTimestamp + cooldown;
-
-      if (now < nextAllowedTime) {
-        setFormEnabled(false);
-        timerText.classList.add('expired');
-        
-        if(timerInterval) clearInterval(timerInterval);
-        timerInterval = setInterval(() => {
-          const currentNow = Date.now();
-          const diff = nextAllowedTime - currentNow;
-
-          if (diff <= 0) {
-            clearInterval(timerInterval);
-            setFormEnabled(true);
-            timerText.textContent = 'Можно отправить';
-            timerText.classList.remove('expired');
-          } else {
-            const hours = Math.floor(diff / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-            timerText.textContent = `Подождите ${hours}ч ${minutes}м ${seconds}с`;
-          }
-        }, 1000);
-      } else {
-        setFormEnabled(true);
-        timerText.textContent = 'Можно отправить';
-        timerText.classList.remove('expired');
-      }
-    }
-
-    function setFormEnabled(enabled) {
-      const btn = document.getElementById('submit-idea-btn');
-      const textarea = document.getElementById('suggest-input');
-      
-      if (enabled) {
-        textarea.disabled = false;
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        btn.textContent = 'Отправить идею';
-      } else {
-        textarea.disabled = true;
-        btn.disabled = true;
-        btn.style.opacity = '0.5';
-        btn.textContent = 'Подождите...';
-      }
-    }
-
-    window.sendIdea = async function() {
-      const text = document.getElementById('suggest-input').value.trim();
-      if (!text) return alert('Напиши идею!');
-      if (text.length > 750) return alert('Идея слишком длинная!');
-
-      try {
-        await addDoc(collection(db, "suggestions"), {
-          user: currentUserLogin,
-          userId: currentUserId,
-          text: text,
-          reply: null,
-          timestamp: serverTimestamp()
-        });
-        
-        document.getElementById('suggest-input').value = '';
-        updateCharCount();
-        alert('Идея отправлена! Спасибо.');
-        checkCooldown();
-      } catch (e) {
-        alert('Ошибка отправки: ' + e.message);
-      }
-    };
-
-    window.switchTab = function(tab) {
-      document.getElementById('tab-suggest').style.display = 'none';
-      document.getElementById('tab-admin').style.display = 'none';
-      document.getElementById('nav-suggest').classList.remove('active');
-      document.getElementById('admin-nav-btn').classList.remove('active');
-
-      if (tab === 'suggest') {
-        document.getElementById('tab-suggest').style.display = 'block';
-        document.getElementById('nav-suggest').classList.add('active');
-      }
-      if (tab === 'admin') {
-        document.getElementById('tab-admin').style.display = 'flex';
-        document.getElementById('admin-nav-btn').classList.add('active');
-        loadAdminIdeas();
-      }
-    };
-
-    function loadAdminIdeas() {
-      const list = document.getElementById('admin-ideas-list');
-      list.innerHTML = 'Загрузка...';
-
-      const q = query(collection(db, "suggestions"));
-      onSnapshot(q, (snapshot) => {
-        list.innerHTML = '';
-        if (snapshot.empty) {
-          list.innerHTML = '<div class="empty-text">Пока нет ни одной идеи.</div>';
+  try {
+    if (isLoginMode) {
+      await signInWithEmailAndPassword(auth, email, passVal);
+    } else {
+      // 1 аккаунт на IP
+      const ip = await getIp();
+      if (ip !== 'unknown') {
+        const ipQ = query(collection(db, "users"), where("ip", "==", ip));
+        const ipSnap = await getDocs(ipQ);
+        if (!ipSnap.empty) {
+          errorMsg.textContent = 'С этого IP уже зарегистрирован аккаунт (1 аккаунт на IP).';
+          errorMsg.style.display = 'block';
           return;
         }
-
-        snapshot.forEach((docSnap) => {
-          const idea = docSnap.data();
-          const card = document.createElement('div');
-          card.className = 'idea-card';
-          
-          let replyHtml = '';
-          if (idea.reply) {
-            replyHtml = `<div style="color: var(--mint); font-size: 13px; margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--mint);">Твой ответ: ${idea.reply}</div>`;
-          }
-
-          card.innerHTML = `
-            <div class="idea-top">
-              <div class="idea-content">
-                <h4>От: ${idea.user}</h4>
-                <p>${idea.text}</p>
-                ${replyHtml}
-              </div>
-              <button class="btn-delete" onclick="deleteIdea('${docSnap.id}')">Очистить</button>
-            </div>
-            <div class="admin-reply-box">
-              <input type="text" id="reply-input-${docSnap.id}" placeholder="Написать ответ..." value="${idea.reply || ''}">
-              <button class="btn-reply" onclick="sendReply('${docSnap.id}')">Ответить</button>
-            </div>
-          `;
-          list.appendChild(card);
-        });
+      }
+      const cred = await createUserWithEmailAndPassword(auth, email, passVal);
+      await setDoc(doc(db, "users", cred.user.uid), {
+        login: loginVal,
+        ip: ip,
+        createdAt: serverTimestamp()
       });
     }
+  } catch (error) {
+    if (error.code === 'auth/email-already-in-use') errorMsg.textContent = 'Этот ник уже занят!';
+    else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') errorMsg.textContent = 'Неверный логин или пароль';
+    else if (error.code === 'auth/user-not-found') errorMsg.textContent = 'Аккаунт не найден. Зарегистрируйтесь.';
+    else errorMsg.textContent = 'Ошибка: ' + error.message;
+    errorMsg.style.display = 'block';
+  }
+};
 
-    window.sendReply = async function(docId) {
-      const input = document.getElementById(`reply-input-${docId}`);
-      const replyText = input.value.trim();
-      if (!replyText) return alert('Напиши текст ответа!');
+window.logout = function() { signOut(auth); };
 
-      try {
-        await updateDoc(doc(db, "suggestions", docId), {
-          reply: replyText
-        });
-        alert('Ответ сохранен!');
-      } catch (e) {
-        alert('Ошибка отправки ответа: ' + e.message);
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUserId = user.uid;
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    if (userDoc.exists()) {
+      currentUserLogin = userDoc.data().login;
+      isAdmin = (currentUserLogin === ADMIN_LOGIN);
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('app-screen').style.display = 'flex';
+      document.getElementById('display-username').textContent = currentUserLogin;
+      setAvatar(document.getElementById('user-avatar'), currentUserLogin);
+      document.getElementById('admin-nav-btn').classList.toggle('hidden', !isAdmin);
+      checkCooldown();
+      loadRatingSummary();
+    }
+  } else {
+    document.getElementById('auth-screen').style.display = 'block';
+    document.getElementById('app-screen').style.display = 'none';
+    document.getElementById('password-input').value = '';
+    if (timerInterval) clearInterval(timerInterval);
+  }
+});
+
+async function checkCooldown() {
+  if (!currentUserLogin) return;
+  const q = query(collection(db, "suggestions"), where("userId", "==", currentUserId));
+  const snap = await getDocs(q);
+  const timerText = document.getElementById('timer-text');
+  if (snap.empty) { setFormEnabled(true); timerText.textContent = 'Можно отправить'; timerText.classList.remove('expired'); return; }
+  let latest = 0;
+  snap.forEach(d => { const t = d.data().timestamp?.toMillis() || 0; if (t > latest) latest = t; });
+  const next = latest + 24*60*60*1000;
+  if (Date.now() < next) {
+    setFormEnabled(false); timerText.classList.add('expired');
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      const diff = next - Date.now();
+      if (diff <= 0) { clearInterval(timerInterval); setFormEnabled(true); timerText.textContent = 'Можно отправить'; timerText.classList.remove('expired'); }
+      else {
+        const h = Math.floor(diff/(1000*60*60)), m = Math.floor((diff%(1000*60*60))/(1000*60)), s = Math.floor((diff%(1000*60))/1000);
+        timerText.textContent = `Подождите ${h}ч ${m}м ${s}с`;
       }
-    };
+    }, 1000);
+  } else { setFormEnabled(true); timerText.textContent = 'Можно отправить'; timerText.classList.remove('expired'); }
+}
+function setFormEnabled(enabled) {
+  const btn = document.getElementById('submit-idea-btn'), ta = document.getElementById('suggest-input');
+  ta.disabled = !enabled; btn.disabled = !enabled;
+  btn.style.opacity = enabled ? '1' : '0.5';
+  btn.textContent = enabled ? 'Отправить идею' : 'Подождите...';
+}
 
-    window.deleteIdea = async function(docId) {
-      if (!confirm('Удалить эту идею?')) return;
-      try {
-        await deleteDoc(doc(db, "suggestions", docId));
-      } catch (e) {
-        alert('Ошибка удаления: ' + e.message);
-      }
-    };
-  </script>
+window.sendIdea = async function() {
+  const text = document.getElementById('suggest-input').value.trim();
+  if (!text) return alert('Напиши идею!');
+  if (text.length > 750) return alert('Идея слишком длинная!');
+  try {
+    await addDoc(collection(db, "suggestions"), { user: currentUserLogin, userId: currentUserId, text, reply: null, timestamp: serverTimestamp() });
+    document.getElementById('suggest-input').value = ''; updateCharCount();
+    alert('Идея отправлена! Спасибо.'); checkCooldown();
+  } catch (e) { alert('Ошибка: ' + e.message); }
+};
+
+// --- Оценки ---
+document.querySelectorAll('#star-picker .star').forEach(s => {
+  s.addEventListener('click', () => {
+    selectedStars = +s.dataset.v;
+    document.querySelectorAll('#star-picker .star').forEach(x => x.classList.toggle('active', +x.dataset.v <= selectedStars));
+  });
+});
+async function loadRatingSummary() {
+  try {
+    const snap = await getDocs(collection(db, "ratings"));
+    let sum = 0, count = 0;
+    snap.forEach(d => { const v = d.data().stars || 0; if (v > 0) { sum += v; count++; } });
+    document.getElementById('avg-rating').textContent = count ? (sum/count).toFixed(1) : '—';
+    document.getElementById('rating-count').textContent = count;
+    // моя оценка
+    const q = query(collection(db, "ratings"), where("userId", "==", currentUserId));
+    const my = await getDocs(q);
+    if (!my.empty) {
+      document.getElementById('submit-review-btn').disabled = true;
+      document.getElementById('submit-review-btn').textContent = 'Вы уже оценили';
+      document.getElementById('review-status').textContent = 'Спасибо за оценку!';
+    }
+  } catch {}
+}
+window.sendReview = async function() {
+  if (!selectedStars) return alert('Выбери звёзды (1–5)');
+  const text = document.getElementById('review-input').value.trim();
+  try {
+    await addDoc(collection(db, "ratings"), {
+      userId: currentUserId, user: currentUserLogin, stars: selectedStars, text: text || '', timestamp: serverTimestamp()
+    });
+    document.getElementById('submit-review-btn').disabled = true;
+    document.getElementById('submit-review-btn').textContent = 'Вы уже оценили';
+    document.getElementById('review-status').textContent = 'Спасибо за оценку!';
+    loadRatingSummary();
+  } catch (e) { alert('Ошибка: ' + e.message); }
+};
+
+window.switchTab = function(tab) {
+  ['suggest','rate','admin'].forEach(t => document.getElementById('tab-'+t).classList.remove('active'));
+  document.getElementById('nav-suggest').classList.remove('active');
+  document.getElementById('nav-rate').classList.remove('active');
+  document.getElementById('admin-nav-btn').classList.remove('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+  if (tab === 'suggest') document.getElementById('nav-suggest').classList.add('active');
+  if (tab === 'rate') { document.getElementById('nav-rate').classList.add('active'); loadRatingSummary(); }
+  if (tab === 'admin') { document.getElementById('admin-nav-btn').classList.add('active'); loadAdminIdeas(); }
+};
+
+function loadAdminIdeas() {
+  const list = document.getElementById('admin-ideas-list');
+  list.innerHTML = 'Загрузка...';
+  onSnapshot(query(collection(db, "suggestions")), (snapshot) => {
+    list.innerHTML = '';
+    if (snapshot.empty) { list.innerHTML = '<div class="empty-text">Пока нет ни одной идеи.</div>'; return; }
+    snapshot.forEach(docSnap => {
+      const idea = docSnap.data();
+      const card = document.createElement('div');
+      card.className = 'idea-card';
+      const av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, idea.user);
+      const head = document.createElement('div'); head.className = 'idea-head';
+      head.appendChild(av);
+      const nm = document.createElement('span'); nm.className = 'name'; nm.textContent = idea.user;
+      head.appendChild(nm);
+      const tm = document.createElement('span'); tm.className = 'time';
+      tm.textContent = idea.timestamp?.toDate ? idea.timestamp.toDate().toLocaleString('ru-RU') : '';
+      head.appendChild(tm);
+      const txt = document.createElement('div'); txt.className = 'idea-text'; txt.textContent = idea.text;
+      card.appendChild(head); card.appendChild(txt);
+      if (idea.reply) { const r = document.createElement('div'); r.className = 'idea-reply'; r.textContent = 'Ответ: ' + idea.reply; card.appendChild(r); }
+      const row = document.createElement('div'); row.className = 'reply-row';
+      const inp = document.createElement('input'); inp.placeholder = 'Написать ответ...'; inp.value = idea.reply || ''; inp.id = 'reply-input-'+docSnap.id;
+      const btn = document.createElement('button'); btn.className = 'btn-reply'; btn.textContent = 'Ответить'; btn.onclick = () => sendReply(docSnap.id);
+      row.appendChild(inp); row.appendChild(btn);
+      const act = document.createElement('div'); act.className = 'idea-actions';
+      const del = document.createElement('button'); del.className = 'btn-delete'; del.textContent = 'Очистить'; del.onclick = () => deleteIdea(docSnap.id);
+      act.appendChild(del);
+      card.appendChild(row); card.appendChild(act);
+      list.appendChild(card);
+    });
+  });
+}
+window.sendReply = async function(docId) {
+  const input = document.getElementById('reply-input-'+docId);
+  const replyText = input.value.trim();
+  if (!replyText) return alert('Напиши текст ответа!');
+  try { await updateDoc(doc(db, "suggestions", docId), { reply: replyText }); alert('Ответ сохранён!'); }
+  catch (e) { alert('Ошибка: ' + e.message); }
+};
+window.deleteIdea = async function(docId) {
+  if (!confirm('Удалить эту идею?')) return;
+  try { await deleteDoc(doc(db, "suggestions", docId)); } catch (e) { alert('Ошибка: ' + e.message); }
+};
+</script>
 </body>
 </html>
