@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сборки — Relax Launcher</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg-main:#0a0c0b; --bg-card:#131715; --mint:#5eead4; --text-main:#e2e8f0; --text-muted:#64748b; --border:#1e2622; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+  body { background:var(--bg-main); color:var(--text-main); min-height:100vh; padding:40px 20px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); text-decoration:none; font-size:13px; font-weight:500; margin-bottom:22px; transition:.2s; }
+  .back-link:hover { color:var(--mint); }
+  .back-link svg { width:14px; height:14px; fill:currentColor; }
+  h1 { font-size:32px; font-weight:800; margin-bottom:6px; }
+  .sub { color:var(--text-muted); font-size:14px; margin-bottom:28px; }
+  .packs-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .pack-card { background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:8px; transition:.2s; }
+  .pack-card:hover { border-color:rgba(94,234,212,.35); transform:translateY(-2px); }
+  .pack-card h3 { font-size:17px; font-weight:700; }
+  .pack-meta { font-size:12px; color:var(--text-muted); }
+  .pack-desc { font-size:13px; color:var(--text-muted); line-height:1.5; }
+  .btn { background:var(--mint); color:#000; border:none; border-radius:8px; padding:10px 16px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; align-self:flex-start; margin-top:6px; }
+  .btn:hover { background:#2dd4bf; }
+  .empty-state { text-align:center; padding:40px; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; color:var(--text-muted); grid-column:1/-1; }
+  @media (max-width:700px) { .packs-grid { grid-template-columns:1fr; } h1 { font-size:26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="index.html">
+    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    На главную
+  </a>
+  <h1>Сборки разработчиков</h1>
+  <div class="sub">Готовые сборки Fabric в формате <code>.mrpack</code> — установка в один клик.</div>
+  <div class="packs-grid" id="packs-grid">
+    <div class="empty-state">Загрузка сборок...</div>
+  </div>
+</div>
+
+<script>
+  const REPO_OWNER = 'veer47194-design';
+  const REPO_NAME = 'relax-launcher';
+  const PACKS_DIR = 'modpacks';
+
+  function formatBytes(bytes) { if (bytes === 0) return '0 Б'; const k=1024, s=['Б','КБ','МБ','ГБ']; const i=Math.floor(Math.log(bytes)/Math.log(k)); return parseFloat((bytes/Math.pow(k,i)).toFixed(1))+' '+s[i]; }
+
+  async function loadPacks() {
+    const grid = document.getElementById('packs-grid');
+    try {
+      let packs = null;
+      try {
+        const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/${PACKS_DIR}/packs.json`);
+        if (r.ok) packs = await r.json();
+      } catch {}
+
+      if (!packs) {
+        const r = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${PACKS_DIR}`);
+        if (!r.ok) throw new Error('contents');
+        const files = await r.json();
+        packs = files.filter(f => f.name.toLowerCase().endsWith('.mrpack')).map(f => ({
+          file: f.name,
+          name: f.name.replace(/\.mrpack$/i, ''),
+          desc: '',
+          size: f.size,
+          url: f.download_url
+        }));
+      }
+
+      if (!packs.length) { grid.innerHTML = '<div class="empty-state">Сборок пока нет. Загляните позже!</div>'; return; }
+
+      grid.innerHTML = '';
+      packs.forEach(p => {
+        const url = p.url || `https://github.com/${REPO_OWNER}/${REPO_NAME}/raw/main/${PACKS_DIR}/${p.file}`;
+        const size = p.size ? ` · ${formatBytes(p.size)}` : '';
+        const meta = [p.mc, p.loader].filter(Boolean).join(' · ') + size;
+        const card = document.createElement('div');
+        card.className = 'pack-card';
+        card.innerHTML = `
+          <h3>${p.name || p.file}</h3>
+          ${meta ? `<div class="pack-meta">${meta}</div>` : ''}
+          ${p.desc ? `<div class="pack-desc">${p.desc}</div>` : ''}
+          <a href="${url}" class="btn" target="_blank" rel="noopener">Скачать .mrpack</a>
+        `;
+        grid.appendChild(card);
+      });
+    } catch (e) {
+      grid.innerHTML = '<div class="empty-state">Сборок пока нет или папка <code>modpacks/</code> ещё не создана.</div>';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', loadPacks);
+</script>
+</body>
+</html>
