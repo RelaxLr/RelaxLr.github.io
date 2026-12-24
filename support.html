@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Поддержка — Relax Launcher</title>
+<title>Чат с разработчиком — Relax Launcher</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg-main:#0a0c0b; --bg-card:#131715; --mint:#5eead4; --text-main:#e2e8f0; --text-muted:#64748b; --border:#1e2622; --danger:#ef4444; --gold:#fbbf24; }
+  :root { --bg-main:#0a0c0b; --bg-card:#131715; --mint:#5eead4; --text-main:#e2e8f0; --text-muted:#64748b; --border:#1e2622; --danger:#ef4444; --bubble-user:#1e293b; --bubble-admin:#134e4a; }
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
   body { background:var(--bg-main); color:var(--text-main); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
   .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); text-decoration:none; font-size:13px; font-weight:500; margin-bottom:18px; transition:.2s; }
   .back-link:hover { color:var(--mint); }
   .back-link svg { width:14px; height:14px; fill:currentColor; }
 
+  /* Auth */
   .auth-box { background:var(--bg-card); border:1px solid var(--border); padding:40px; border-radius:16px; width:100%; max-width:420px; }
   .auth-box h2 { text-align:center; margin-bottom:24px; font-weight:700; }
   .input-group { margin-bottom:16px; }
@@ -26,69 +27,50 @@
   .auth-switch span { color:var(--mint); cursor:pointer; font-weight:600; }
   .error-msg { color:var(--danger); font-size:13px; margin-top:10px; text-align:center; display:none; }
 
-  .app-container { display:none; width:100%; max-width:1050px; height:85vh; gap:20px; }
-  .sidebar { width:260px; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:20px; display:flex; flex-direction:column; }
-  .user-info { text-align:center; margin-bottom:24px; padding-bottom:18px; border-bottom:1px solid var(--border); }
-  .avatar { width:56px; height:56px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px; color:#000; }
-  .user-info h3 { color:var(--mint); font-size:16px; margin-bottom:2px; }
-  .user-info span { font-size:12px; color:var(--text-muted); }
-  .nav-btn { background:transparent; border:none; color:var(--text-muted); padding:12px 16px; text-align:left; border-radius:8px; font-weight:600; cursor:pointer; margin-bottom:8px; transition:.2s; font-size:14px; display:flex; align-items:center; gap:8px; }
-  .nav-btn:hover, .nav-btn.active { background:rgba(94,234,212,.1); color:var(--mint); }
-  .sidebar .back-link { margin-top:auto; margin-bottom:0; }
+  /* Мессенджер */
+  .app-container { display:none; width:100%; max-width:1100px; height:85vh; gap:14px; }
+  .sidebar { width:280px; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; }
+  .user-info { display:flex; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:12px; }
+  .avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; color:#000; flex-shrink:0; }
+  .user-info h3 { font-size:15px; color:var(--mint); }
+  .user-info span { font-size:11px; color:var(--text-muted); }
+  .user-info button { margin-left:auto; background:none; border:none; color:var(--danger); cursor:pointer; font-size:12px; }
+  .search-box { display:flex; align-items:center; gap:8px; background:var(--bg-main); border:1px solid var(--border); border-radius:8px; padding:8px 10px; margin-bottom:10px; }
+  .search-box input { flex:1; background:transparent; border:none; outline:none; color:#fff; font-size:13px; }
+  .search-box svg { width:14px; height:14px; fill:var(--text-muted); }
 
-  .main-area { flex:1; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; display:flex; flex-direction:column; overflow:hidden; padding:32px; }
-  .panel { display:none; flex-direction:column; height:100%; }
-  .panel.active { display:flex; }
+  .user-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:4px; }
+  .user-item { display:flex; align-items:center; gap:10px; padding:8px; border-radius:8px; cursor:pointer; transition:.15s; }
+  .user-item:hover, .user-item.active { background:rgba(94,234,212,.1); }
+  .user-item .avatar { width:34px; height:34px; font-size:13px; }
+  .user-item .name { font-size:14px; font-weight:600; }
+  .user-item .last { font-size:11px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .user-item .meta { flex:1; min-width:0; }
 
-  .idea-form { display:flex; flex-direction:column; }
-  .idea-form textarea { width:100%; height:130px; background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:16px; color:white; resize:none; margin-bottom:8px; outline:none; font-size:15px; }
-  .idea-form textarea:focus { border-color:var(--mint); }
-  .char-count { font-size:12px; color:var(--text-muted); text-align:right; margin-bottom:14px; }
-  .char-count span { color:var(--mint); font-weight:600; }
-  .char-count.error span { color:var(--danger); }
-  .limit-text { font-size:14px; color:var(--text-muted); margin-bottom:10px; }
-  .timer-text { color:var(--mint); font-weight:700; }
-  .timer-text.expired { color:var(--danger); }
-
-  .admin-list { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:14px; margin-top:16px; padding-right:4px; }
-  .idea-card { background:var(--bg-main); padding:18px; border-radius:12px; border:1px solid var(--border); }
-  .idea-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
-  .idea-head .avatar { width:36px; height:36px; font-size:14px; margin:0; }
-  .idea-head .name { font-weight:700; color:var(--mint); font-size:14px; }
-  .idea-head .time { font-size:11px; color:var(--text-muted); margin-left:auto; }
-  .idea-text { font-size:15px; line-height:1.5; word-break:break-word; margin-bottom:8px; }
-  .idea-reply { font-size:13px; color:var(--mint); border-left:2px solid var(--mint); padding-left:10px; margin-top:8px; }
-  .idea-actions { display:flex; gap:8px; margin-top:10px; }
-  .btn-delete { background:rgba(239,68,68,.1); color:var(--danger); border:1px solid rgba(239,68,68,.3); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600; font-size:12px; }
-  .btn-delete:hover { background:var(--danger); color:#fff; }
-  .reply-row { display:flex; gap:8px; margin-top:10px; }
-  .reply-row input { flex:1; padding:8px 12px; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; color:#fff; outline:none; font-size:13px; }
-  .reply-row input:focus { border-color:var(--mint); }
-  .btn-reply { background:var(--mint); color:#000; border:none; padding:0 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
-
-  /* Оценки */
-  .stars { display:flex; gap:6px; margin-bottom:12px; }
-  .star { font-size:28px; cursor:pointer; color:#334155; transition:.15s; user-select:none; }
-  .star.active, .star:hover { color:var(--gold); }
-  .rating-summary { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
-  .rating-big { font-size:32px; font-weight:800; color:var(--gold); }
-  .rating-meta { font-size:13px; color:var(--text-muted); }
-  .review-item { background:var(--bg-main); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; }
-  .review-stars { color:var(--gold); font-size:14px; margin-bottom:4px; }
-  .empty-text { color:var(--text-muted); text-align:center; margin-top:20px; }
+  .chat-area { flex:1; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; display:flex; flex-direction:column; overflow:hidden; }
+  .chat-header { display:flex; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--border); }
+  .chat-header .avatar { width:36px; height:36px; font-size:14px; }
+  .chat-header h3 { font-size:15px; color:var(--mint); }
+  .chat-messages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .bubble { max-width:70%; padding:10px 14px; border-radius:14px; font-size:14px; line-height:1.5; word-break:break-word; }
+  .bubble.me { align-self:flex-end; background:var(--bubble-admin); border-bottom-right-radius:4px; }
+  .bubble.them { align-self:flex-start; background:var(--bubble-user); border-bottom-left-radius:4px; }
+  .bubble .time { display:block; font-size:10px; color:var(--text-muted); margin-top:4px; text-align:right; }
+  .chat-input { display:flex; gap:8px; padding:12px 16px; border-top:1px solid var(--border); }
+  .chat-input textarea { flex:1; background:var(--bg-main); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:#fff; resize:none; outline:none; font-size:14px; height:44px; }
+  .chat-input textarea:focus { border-color:var(--mint); }
+  .chat-input button { background:var(--mint); color:#000; border:none; border-radius:10px; padding:0 18px; font-weight:700; cursor:pointer; font-size:14px; }
+  .empty-chat { flex:1; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:14px; text-align:center; padding:20px; }
+  .nav-btn { background:transparent; border:none; color:var(--text-muted); padding:10px 12px; text-align:left; border-radius:8px; font-weight:600; cursor:pointer; margin-bottom:6px; font-size:13px; display:flex; align-items:center; gap:8px; }
+  .nav-btn.active { background:rgba(94,234,212,.1); color:var(--mint); }
+  .sidebar .back-link { margin-top:8px; }
   .hidden { display:none !important; }
 
   @media (max-width:768px) {
     body { display:block; padding:10px; }
     .app-container { display:block; height:auto; }
-    .sidebar { width:100%; margin-bottom:16px; padding:16px; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; }
-    .user-info { margin-bottom:0; padding-bottom:0; border-bottom:none; display:flex; align-items:center; gap:10px; text-align:left; }
-    .user-info h3 { margin-bottom:0; font-size:15px; }
-    .user-info span { display:none; }
-    .avatar { margin:0; width:40px; height:40px; font-size:15px; }
-    .nav-btn { margin-bottom:0; padding:8px 10px; font-size:12px; }
-    .main-area { padding:18px; min-height:500px; }
-    .sidebar .back-link { width:100%; margin-top:10px; }
+    .sidebar { width:100%; margin-bottom:12px; }
+    .chat-area { height:70vh; }
   }
 </style>
 </head>
@@ -120,57 +102,39 @@
   <div class="sidebar">
     <div class="user-info">
       <div class="avatar" id="user-avatar">U</div>
-      <h3 id="display-username">User</h3>
-      <span>Игрок</span>
-      <button onclick="logout()" style="background:none; border:none; color:var(--danger); cursor:pointer; font-size:12px; margin-top:6px;">Выйти</button>
+      <div>
+        <h3 id="display-username">User</h3>
+        <span id="user-role">Игрок</span>
+      </div>
+      <button onclick="logout()">Выйти</button>
     </div>
-    <button class="nav-btn active" onclick="switchTab('suggest')" id="nav-suggest">💡 Идеи</button>
-    <button class="nav-btn" onclick="switchTab('rate')" id="nav-rate">⭐ Оценки</button>
-    <button class="nav-btn hidden" id="admin-nav-btn" onclick="switchTab('admin')" style="color:var(--danger);">👑 Админка</button>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="user-search" placeholder="Поиск пользователей..." oninput="filterUsers()">
+    </div>
+
+    <div class="user-list" id="user-list"></div>
+
     <a class="back-link" href="index.html">
       <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
       На главную
     </a>
   </div>
 
-  <div class="main-area">
-    <!-- Идеи -->
-    <div class="panel active" id="tab-suggest">
-      <h2 style="margin-bottom:8px;">Что добавить в лаунчер?</h2>
-      <p style="color:var(--text-muted); margin-bottom:18px;">Напиши свою идею. Можно отправить 1 идею раз в 24 часа.</p>
-      <div class="idea-form">
-        <div class="limit-text">Статус: <span class="timer-text" id="timer-text">Можно отправить</span></div>
-        <textarea id="suggest-input" placeholder="Например: Добавьте поддержку модов для Forge 1.20..." maxlength="750" oninput="updateCharCount()"></textarea>
-        <div class="char-count" id="char-count-text">0 / <span>750</span></div>
-        <button class="btn" onclick="sendIdea()" id="submit-idea-btn" style="max-width:200px;">Отправить идею</button>
+  <div class="chat-area">
+    <div class="chat-header" id="chat-header" style="display:none;">
+      <div class="avatar" id="chat-avatar">U</div>
+      <div>
+        <h3 id="chat-name">—</h3>
+        <span style="font-size:11px; color:var(--text-muted);" id="chat-role"></span>
       </div>
     </div>
-
-    <!-- Оценки -->
-    <div class="panel" id="tab-rate">
-      <h2 style="margin-bottom:8px;">Оцени Relax Launcher</h2>
-      <p style="color:var(--text-muted); margin-bottom:16px;">Поставь звёзды и напиши отзыв. Один отзыв — один раз.</p>
-      <div class="rating-summary">
-        <div class="rating-big" id="avg-rating">—</div>
-        <div class="rating-meta"><span id="rating-count">0</span> оценок</div>
-      </div>
-      <div class="stars" id="star-picker">
-        <span class="star" data-v="1">★</span>
-        <span class="star" data-v="2">★</span>
-        <span class="star" data-v="3">★</span>
-        <span class="star" data-v="4">★</span>
-        <span class="star" data-v="5">★</span>
-      </div>
-      <textarea id="review-input" placeholder="Расскажи, что понравилось/что улучшить..." maxlength="500" style="width:100%; height:100px; background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:14px; color:#fff; resize:none; outline:none; margin-bottom:10px;"></textarea>
-      <button class="btn" onclick="sendReview()" id="submit-review-btn" style="max-width:220px;">Отправить оценку</button>
-      <div id="review-status" class="empty-text" style="margin-top:12px;"></div>
-    </div>
-
-    <!-- Админка -->
-    <div class="panel" id="tab-admin">
-      <h2>Идеи от игроков</h2>
-      <p style="color:var(--text-muted);">Отвечай на идеи или удаляй их.</p>
-      <div class="admin-list" id="admin-ideas-list"></div>
+    <div class="empty-chat" id="empty-chat">Выберите пользователя слева, чтобы начать чат</div>
+    <div class="chat-messages" id="chat-messages" style="display:none;"></div>
+    <div class="chat-input" id="chat-input" style="display:none;">
+      <textarea id="message-input" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
+      <button onclick="sendMessage()">Отправить</button>
     </div>
   </div>
 </div>
@@ -178,7 +142,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, where, onSnapshot, doc, setDoc, getDoc, serverTimestamp, getDocs, deleteDoc, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, query, where, onSnapshot, doc, setDoc, getDoc, serverTimestamp, getDocs, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAbfmuH9BkF7j49J6CDd1tMIcmRFDWcRW4",
@@ -193,37 +157,22 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const ADMIN_LOGIN = 'cat0687';
-let currentUserLogin = null, currentUserId = null, isAdmin = false, isLoginMode = true, timerInterval = null;
-let selectedStars = 0;
+const ADMIN_LOGINS = ['cat0687', '__relaxING_'];
+const ADMIN_ID = 'admin'; // общий "админ-чат" для пользователя
+let currentUserLogin = null, currentUserId = null, isAdmin = false, isLoginMode = true;
+let allUsers = []; // для админа
+let activeChatId = null; // для админа: uid пользователя; для юзера: ADMIN_ID
+let unsubscribeMessages = null;
 
-// цвет аватара по нику (как в Discord)
 function avatarColor(name) {
   const colors = ['#f87171','#fb923c','#fbbf24','#a3e635','#34d399','#2dd4bf','#38bdf8','#818cf8','#a78bfa','#f472b6'];
-  let hash = 0; for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  let hash = 0; for (let i = 0; i < (name||'?').length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
   return colors[Math.abs(hash) % colors.length];
 }
 function setAvatar(el, name) {
   el.textContent = name ? name[0].toUpperCase() : '?';
   el.style.background = avatarColor(name || '?');
 }
-
-// --- получение IP (для 1 аккаунта на IP) ---
-async function getIp() {
-  try {
-    const r = await fetch('https://api.ipify.org?format=json');
-    const j = await r.json();
-    return j.ip || 'unknown';
-  } catch { return 'unknown'; }
-}
-
-window.updateCharCount = function() {
-  const input = document.getElementById('suggest-input');
-  const countText = document.getElementById('char-count-text');
-  const l = input.value.length;
-  countText.innerHTML = `${l} / <span>750</span>`;
-  countText.classList.toggle('error', l >= 750);
-};
 
 window.toggleAuthMode = function() {
   isLoginMode = !isLoginMode;
@@ -234,38 +183,29 @@ window.toggleAuthMode = function() {
   document.getElementById('auth-error').style.display = 'none';
 };
 
+async function getIp() {
+  try { const r = await fetch('https://api.ipify.org?format=json'); const j = await r.json(); return j.ip || 'unknown'; } catch { return 'unknown'; }
+}
+
 window.handleAuth = async function() {
   const loginVal = document.getElementById('login-input').value.trim();
   const passVal = document.getElementById('password-input').value;
   const errorMsg = document.getElementById('auth-error');
   errorMsg.style.display = 'none';
-
   if (!/^[a-zA-Z0-9_]+$/.test(loginVal)) { errorMsg.textContent = 'Логин только англ., цифры и _'; errorMsg.style.display = 'block'; return; }
   if (passVal.length < 6) { errorMsg.textContent = 'Пароль минимум 6 символов!'; errorMsg.style.display = 'block'; return; }
-
   const email = `${loginVal.toLowerCase()}@relax.local`;
-
   try {
     if (isLoginMode) {
       await signInWithEmailAndPassword(auth, email, passVal);
     } else {
-      // 1 аккаунт на IP
       const ip = await getIp();
       if (ip !== 'unknown') {
-        const ipQ = query(collection(db, "users"), where("ip", "==", ip));
-        const ipSnap = await getDocs(ipQ);
-        if (!ipSnap.empty) {
-          errorMsg.textContent = 'С этого IP уже зарегистрирован аккаунт (1 аккаунт на IP).';
-          errorMsg.style.display = 'block';
-          return;
-        }
+        const ipSnap = await getDocs(query(collection(db, "users"), where("ip", "==", ip)));
+        if (!ipSnap.empty) { errorMsg.textContent = 'С этого IP уже есть аккаунт (1 аккаунт на IP).'; errorMsg.style.display = 'block'; return; }
       }
       const cred = await createUserWithEmailAndPassword(auth, email, passVal);
-      await setDoc(doc(db, "users", cred.user.uid), {
-        login: loginVal,
-        ip: ip,
-        createdAt: serverTimestamp()
-      });
+      await setDoc(doc(db, "users", cred.user.uid), { login: loginVal, ip, createdAt: serverTimestamp() });
     }
   } catch (error) {
     if (error.code === 'auth/email-already-in-use') errorMsg.textContent = 'Этот ник уже занят!';
@@ -281,158 +221,132 @@ window.logout = function() { signOut(auth); };
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUserId = user.uid;
-    const userDoc = await getDoc(doc(db, "users", user.uid));
-    if (userDoc.exists()) {
-      currentUserLogin = userDoc.data().login;
-      isAdmin = (currentUserLogin === ADMIN_LOGIN);
+    const uDoc = await getDoc(doc(db, "users", user.uid));
+    if (uDoc.exists()) {
+      currentUserLogin = uDoc.data().login;
+      isAdmin = ADMIN_LOGINS.includes(currentUserLogin);
       document.getElementById('auth-screen').style.display = 'none';
       document.getElementById('app-screen').style.display = 'flex';
       document.getElementById('display-username').textContent = currentUserLogin;
+      document.getElementById('user-role').textContent = isAdmin ? 'Администратор' : 'Игрок';
       setAvatar(document.getElementById('user-avatar'), currentUserLogin);
-      document.getElementById('admin-nav-btn').classList.toggle('hidden', !isAdmin);
-      checkCooldown();
-      loadRatingSummary();
+
+      if (isAdmin) {
+        await loadUsersForAdmin();
+        document.getElementById('user-list').style.display = 'flex';
+        document.getElementById('user-search').parentElement.style.display = 'flex';
+      } else {
+        // пользователь видит только один чат — с админом
+        document.getElementById('user-list').style.display = 'none';
+        document.getElementById('user-search').parentElement.style.display = 'none';
+        openChat(ADMIN_ID, 'Разработчик', 'Администрация');
+      }
     }
   } else {
     document.getElementById('auth-screen').style.display = 'block';
     document.getElementById('app-screen').style.display = 'none';
     document.getElementById('password-input').value = '';
-    if (timerInterval) clearInterval(timerInterval);
+    if (unsubscribeMessages) { unsubscribeMessages(); unsubscribeMessages = null; }
   }
 });
 
-async function checkCooldown() {
-  if (!currentUserLogin) return;
-  const q = query(collection(db, "suggestions"), where("userId", "==", currentUserId));
-  const snap = await getDocs(q);
-  const timerText = document.getElementById('timer-text');
-  if (snap.empty) { setFormEnabled(true); timerText.textContent = 'Можно отправить'; timerText.classList.remove('expired'); return; }
-  let latest = 0;
-  snap.forEach(d => { const t = d.data().timestamp?.toMillis() || 0; if (t > latest) latest = t; });
-  const next = latest + 24*60*60*1000;
-  if (Date.now() < next) {
-    setFormEnabled(false); timerText.classList.add('expired');
-    if (timerInterval) clearInterval(timerInterval);
-    timerInterval = setInterval(() => {
-      const diff = next - Date.now();
-      if (diff <= 0) { clearInterval(timerInterval); setFormEnabled(true); timerText.textContent = 'Можно отправить'; timerText.classList.remove('expired'); }
-      else {
-        const h = Math.floor(diff/(1000*60*60)), m = Math.floor((diff%(1000*60*60))/(1000*60)), s = Math.floor((diff%(1000*60))/1000);
-        timerText.textContent = `Подождите ${h}ч ${m}м ${s}с`;
-      }
-    }, 1000);
-  } else { setFormEnabled(true); timerText.textContent = 'Можно отправить'; timerText.classList.remove('expired'); }
-}
-function setFormEnabled(enabled) {
-  const btn = document.getElementById('submit-idea-btn'), ta = document.getElementById('suggest-input');
-  ta.disabled = !enabled; btn.disabled = !enabled;
-  btn.style.opacity = enabled ? '1' : '0.5';
-  btn.textContent = enabled ? 'Отправить идею' : 'Подождите...';
-}
-
-window.sendIdea = async function() {
-  const text = document.getElementById('suggest-input').value.trim();
-  if (!text) return alert('Напиши идею!');
-  if (text.length > 750) return alert('Идея слишком длинная!');
-  try {
-    await addDoc(collection(db, "suggestions"), { user: currentUserLogin, userId: currentUserId, text, reply: null, timestamp: serverTimestamp() });
-    document.getElementById('suggest-input').value = ''; updateCharCount();
-    alert('Идея отправлена! Спасибо.'); checkCooldown();
-  } catch (e) { alert('Ошибка: ' + e.message); }
-};
-
-// --- Оценки ---
-document.querySelectorAll('#star-picker .star').forEach(s => {
-  s.addEventListener('click', () => {
-    selectedStars = +s.dataset.v;
-    document.querySelectorAll('#star-picker .star').forEach(x => x.classList.toggle('active', +x.dataset.v <= selectedStars));
-  });
-});
-async function loadRatingSummary() {
-  try {
-    const snap = await getDocs(collection(db, "ratings"));
-    let sum = 0, count = 0;
-    snap.forEach(d => { const v = d.data().stars || 0; if (v > 0) { sum += v; count++; } });
-    document.getElementById('avg-rating').textContent = count ? (sum/count).toFixed(1) : '—';
-    document.getElementById('rating-count').textContent = count;
-    // моя оценка
-    const q = query(collection(db, "ratings"), where("userId", "==", currentUserId));
-    const my = await getDocs(q);
-    if (!my.empty) {
-      document.getElementById('submit-review-btn').disabled = true;
-      document.getElementById('submit-review-btn').textContent = 'Вы уже оценили';
-      document.getElementById('review-status').textContent = 'Спасибо за оценку!';
+// --- Админ: список пользователей ---
+async function loadUsersForAdmin() {
+  const snap = await getDocs(collection(db, "users"));
+  allUsers = [];
+  snap.forEach(d => {
+    const u = d.data();
+    if (u.login && !ADMIN_LOGINS.includes(u.login)) {
+      allUsers.push({ uid: d.id, login: u.login });
     }
-  } catch {}
+  });
+  allUsers.sort((a,b) => a.login.localeCompare(b.login));
+  renderUsers(allUsers);
 }
-window.sendReview = async function() {
-  if (!selectedStars) return alert('Выбери звёзды (1–5)');
-  const text = document.getElementById('review-input').value.trim();
-  try {
-    await addDoc(collection(db, "ratings"), {
-      userId: currentUserId, user: currentUserLogin, stars: selectedStars, text: text || '', timestamp: serverTimestamp()
-    });
-    document.getElementById('submit-review-btn').disabled = true;
-    document.getElementById('submit-review-btn').textContent = 'Вы уже оценили';
-    document.getElementById('review-status').textContent = 'Спасибо за оценку!';
-    loadRatingSummary();
-  } catch (e) { alert('Ошибка: ' + e.message); }
+window.filterUsers = function() {
+  const q = document.getElementById('user-search').value.trim().toLowerCase();
+  renderUsers(allUsers.filter(u => u.login.toLowerCase().includes(q)));
 };
-
-window.switchTab = function(tab) {
-  ['suggest','rate','admin'].forEach(t => document.getElementById('tab-'+t).classList.remove('active'));
-  document.getElementById('nav-suggest').classList.remove('active');
-  document.getElementById('nav-rate').classList.remove('active');
-  document.getElementById('admin-nav-btn').classList.remove('active');
-  document.getElementById('tab-'+tab).classList.add('active');
-  if (tab === 'suggest') document.getElementById('nav-suggest').classList.add('active');
-  if (tab === 'rate') { document.getElementById('nav-rate').classList.add('active'); loadRatingSummary(); }
-  if (tab === 'admin') { document.getElementById('admin-nav-btn').classList.add('active'); loadAdminIdeas(); }
-};
-
-function loadAdminIdeas() {
-  const list = document.getElementById('admin-ideas-list');
-  list.innerHTML = 'Загрузка...';
-  onSnapshot(query(collection(db, "suggestions")), (snapshot) => {
-    list.innerHTML = '';
-    if (snapshot.empty) { list.innerHTML = '<div class="empty-text">Пока нет ни одной идеи.</div>'; return; }
-    snapshot.forEach(docSnap => {
-      const idea = docSnap.data();
-      const card = document.createElement('div');
-      card.className = 'idea-card';
-      const av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, idea.user);
-      const head = document.createElement('div'); head.className = 'idea-head';
-      head.appendChild(av);
-      const nm = document.createElement('span'); nm.className = 'name'; nm.textContent = idea.user;
-      head.appendChild(nm);
-      const tm = document.createElement('span'); tm.className = 'time';
-      tm.textContent = idea.timestamp?.toDate ? idea.timestamp.toDate().toLocaleString('ru-RU') : '';
-      head.appendChild(tm);
-      const txt = document.createElement('div'); txt.className = 'idea-text'; txt.textContent = idea.text;
-      card.appendChild(head); card.appendChild(txt);
-      if (idea.reply) { const r = document.createElement('div'); r.className = 'idea-reply'; r.textContent = 'Ответ: ' + idea.reply; card.appendChild(r); }
-      const row = document.createElement('div'); row.className = 'reply-row';
-      const inp = document.createElement('input'); inp.placeholder = 'Написать ответ...'; inp.value = idea.reply || ''; inp.id = 'reply-input-'+docSnap.id;
-      const btn = document.createElement('button'); btn.className = 'btn-reply'; btn.textContent = 'Ответить'; btn.onclick = () => sendReply(docSnap.id);
-      row.appendChild(inp); row.appendChild(btn);
-      const act = document.createElement('div'); act.className = 'idea-actions';
-      const del = document.createElement('button'); del.className = 'btn-delete'; del.textContent = 'Очистить'; del.onclick = () => deleteIdea(docSnap.id);
-      act.appendChild(del);
-      card.appendChild(row); card.appendChild(act);
-      list.appendChild(card);
-    });
+function renderUsers(list) {
+  const box = document.getElementById('user-list');
+  box.innerHTML = '';
+  if (!list.length) { box.innerHTML = '<div style="color:var(--text-muted); font-size:13px; padding:8px;">Нет пользователей</div>'; return; }
+  list.forEach(u => {
+    const div = document.createElement('div');
+    div.className = 'user-item' + (activeChatId === u.uid ? ' active' : '');
+    const av = document.createElement('div'); av.className = 'avatar'; setAvatar(av, u.login);
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = u.login;
+    const last = document.createElement('div'); last.className = 'last'; last.textContent = 'Открыть чат';
+    meta.appendChild(nm); meta.appendChild(last);
+    div.appendChild(av); div.appendChild(meta);
+    div.onclick = () => openChat(u.uid, u.login, 'Игрок');
+    box.appendChild(div);
   });
 }
-window.sendReply = async function(docId) {
-  const input = document.getElementById('reply-input-'+docId);
-  const replyText = input.value.trim();
-  if (!replyText) return alert('Напиши текст ответа!');
-  try { await updateDoc(doc(db, "suggestions", docId), { reply: replyText }); alert('Ответ сохранён!'); }
-  catch (e) { alert('Ошибка: ' + e.message); }
-};
-window.deleteIdea = async function(docId) {
-  if (!confirm('Удалить эту идею?')) return;
-  try { await deleteDoc(doc(db, "suggestions", docId)); } catch (e) { alert('Ошибка: ' + e.message); }
+
+// --- Чат ---
+function chatDocId(userUid) {
+  // для юзера всегда один чат: 'admin' + его uid (документ в chats)
+  // для админа: чат с конкретным юзером
+  if (isAdmin) return userUid;
+  return currentUserId; // юзер пишет в свой чат-документ
+}
+
+function openChat(chatId, name, role) {
+  activeChatId = chatId;
+  document.getElementById('empty-chat').style.display = 'none';
+  document.getElementById('chat-header').style.display = 'flex';
+  document.getElementById('chat-messages').style.display = 'flex';
+  document.getElementById('chat-input').style.display = 'flex';
+  document.getElementById('chat-name').textContent = name;
+  document.getElementById('chat-role').textContent = role;
+  setAvatar(document.getElementById('chat-avatar'), name);
+
+  // для админа подсветить в списке
+  if (isAdmin) {
+    document.querySelectorAll('.user-item').forEach(el => el.classList.remove('active'));
+    // простая подсветка по имени
+  }
+
+  if (unsubscribeMessages) unsubscribeMessages();
+  const chatRef = doc(db, "chats", chatId);
+  // создаём чат-документ, если нет
+  getDoc(chatRef).then(d => { if (!d.exists()) setDoc(chatRef, { createdAt: serverTimestamp(), userId: isAdmin ? chatId : currentUserId }); });
+
+  const msgsRef = collection(chatRef, "messages");
+  const q = query(msgsRef, orderBy("createdAt", "asc"), limit(200));
+  unsubscribeMessages = onSnapshot(q, (snap) => {
+    const box = document.getElementById('chat-messages');
+    box.innerHTML = '';
+    if (snap.empty) { box.innerHTML = '<div style="color:var(--text-muted); font-size:13px; text-align:center; margin:auto;">Сообщений пока нет</div>'; return; }
+    snap.forEach(d => {
+      const m = d.data();
+      const bubble = document.createElement('div');
+      const mine = m.senderId === currentUserId;
+      bubble.className = 'bubble ' + (mine ? 'me' : 'them');
+      bubble.textContent = m.text;
+      const t = document.createElement('span'); t.className = 'time';
+      t.textContent = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) : '';
+      bubble.appendChild(t);
+      box.appendChild(bubble);
+    });
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+window.sendMessage = async function() {
+  const input = document.getElementById('message-input');
+  const text = input.value.trim();
+  if (!text || !activeChatId) return;
+  input.value = '';
+  const chatRef = doc(db, "chats", activeChatId);
+  try {
+    await setDoc(chatRef, { userId: isAdmin ? activeChatId : currentUserId, updatedAt: serverTimestamp() }, { merge: true });
+    await addDoc(collection(chatRef, "messages"), {
+      text, senderId: currentUserId, senderLogin: currentUserLogin, createdAt: serverTimestamp()
+    });
+  } catch (e) { alert('Ошибка: ' + e.message); }
 };
 </script>
 </body>
