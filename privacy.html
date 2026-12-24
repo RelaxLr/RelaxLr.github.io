@@ -3,30 +3,115 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Политика — Relax Launcher</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Политика конфиденциальности — Relax Launcher</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --bg-main: #0a0c0b;
+    --bg-card: #131715;
+    --mint: #5eead4;
+    --text-main: #e2e8f0;
+    --text-muted: #64748b;
+    --border: #1e2622;
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-  body { background: #0a0c0b; color: #e2e8f0; padding: 40px 20px; }
-  .wrap { max-width: 800px; margin: 0 auto; }
-  a { color: #5eead4; text-decoration: none; }
-  h1 { font-size: 28px; margin-bottom: 20px; color: #5eead4; }
-  p, li { color: #94a3b8; line-height: 1.7; margin-bottom: 10px; }
-  ul { padding-left: 20px; }
+  body { background-color: var(--bg-main); color: var(--text-main); min-height: 100vh; padding: 40px 20px; }
+  .wrap { max-width: 860px; margin: 0 auto; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); text-decoration: none; font-size: 13px; font-weight: 500; margin-bottom: 24px; transition: 0.2s; }
+  .back-link:hover { color: var(--mint); }
+  .back-link svg { width: 14px; height: 14px; fill: currentColor; }
+  h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .updated { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+  h2 { font-size: 19px; font-weight: 700; color: var(--mint); margin: 28px 0 10px; }
+  p, li { font-size: 15px; line-height: 1.7; color: var(--text-main); }
+  p { margin-bottom: 10px; }
+  ul { padding-left: 22px; margin-bottom: 10px; }
+  li { margin-bottom: 6px; }
+  .note { background: rgba(94, 234, 212, 0.07); border: 1px solid rgba(94, 234, 212, 0.25); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 14px; color: var(--text-main); }
+  .note strong { color: var(--mint); }
+  code { background: #0b0d11; border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-family: Consolas, monospace; font-size: 13px; color: var(--mint); }
+  footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer a { color: var(--text-muted); text-decoration: none; margin-left: 14px; }
+  footer a:hover { color: var(--mint); }
+  @media (max-width: 700px) { .wrap { padding: 24px; } h1 { font-size: 26px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a href="index.html">← На главную</a>
+  <a class="back-link" href="index.html">
+    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    На главную
+  </a>
+
   <h1>Политика конфиденциальности</h1>
-  <p>Relax Launcher не собирает персональные данные без вашего согласия.</p>
-  <p>Для работы страницы идей (support.html) используется Firebase Auth/Firestore: хранится логин и текст идеи.</p>
+  <div class="updated">Последнее обновление: 24 декабря 2026 г.</div>
+
+  <div class="note">
+    <strong>Коротко:</strong> Relax Launcher не читает ваши файлы, не следит за активностью и не передаёт персональные данные третьим лицам. Мы собираем только то, что нужно для работы лаунчера и страницы идей.
+  </div>
+
+  <h2>1. Кто мы</h2>
+  <p>Relax Launcher — неофициальный лаунчер для Minecraft. Сайт: <code>https://relaxlr.github.io/</code>. Проект не связан с Mojang/Microsoft.</p>
+
+  <h2>2. Какие данные мы НЕ собираем</h2>
   <ul>
-    <li>Мы не передаём данные третьим лицам.</li>
-    <li>Логин и идеи видны администратору.</li>
-    <li>Вы можете запросить удаление данных, написав администратору.</li>
+    <li>Мы <strong>не читаем</strong> содержимое ваших файлов, папок, дисков, буфера обмена и личных документов.</li>
+    <li>Мы <strong>не отслеживаем</strong> вашу активность, нажатия клавиш, историю браузера, экран или местоположение.</li>
+    <li>Мы <strong>не передаём</strong> ваши данные третьим лицам и не продаём их.</li>
+    <li>Мы <strong>не используем</strong> скрытые телеметрические модули, кейлоггеры и шпионское ПО.</li>
+    <li>Мы <strong>не меняем</strong> системные настройки без вашего ведома.</li>
   </ul>
-  <p>© 2026 Relax Launcher.</p>
+
+  <h2>3. Какие данные могут обрабатываться</h2>
+  <ul>
+    <li><strong>Локально на вашем ПК:</strong> настройки лаунчера, выбранные сборки, пути к Java/Minecraft, логи запуска — хранятся у вас и не отправляются на сервер.</li>
+    <li><strong>Аккаунт Minecraft:</strong> логин/токен (если вы используете лицензию или Ely.by) хранится локально; мы не получаем доступ к вашему паролю.</li>
+    <li><strong>Страница идей (support.html):</strong> логин и текст идеи, которые вы сами отправляете, сохраняются в Firebase (Google) для отображения идей и ответов администратора.</li>
+    <li><strong>Авто-обновления:</strong> лаунчер запрашивает список релизов через GitHub API (публичные данные).</li>
+  </ul>
+
+  <h2>4. Сторонние сервисы</h2>
+  <ul>
+    <li><strong>GitHub</strong> — хранение релизов и исходников; запросы к <code>api.github.com</code>.</li>
+    <li><strong>Firebase (Google)</strong> — авторизация и база идей на странице <code>support.html</code>.</li>
+    <li><strong>Modrinth API</strong> — поиск и установка модов/сборок (публичные запросы).</li>
+    <li><strong>TikTok</strong> — внешние ссылки на наши профили (переход по ним регулируется политикой TikTok).</li>
+  </ul>
+  <p>Мы не контролируем политику этих сервисов — ознакомьтесь с ней отдельно.</p>
+
+  <h2>5. Безопасность</h2>
+  <ul>
+    <li>Лаунчер не запрашивает права администратора без необходимости.</li>
+    <li>Мы не запускаем скрытые процессы и не устанавливаем стороннее ПО без вашего действия.</li>
+    <li>Файлы лаунчера можно проверить антивирусом и сравнить с релизами на GitHub.</li>
+    <li>Если вы заметили подозрительную активность — сообщите нам (см. контакты ниже).</li>
+  </ul>
+
+  <h2>6. Ваши права</h2>
+  <ul>
+    <li>Вы можете запросить удаление своей идеи/логина со страницы идей.</li>
+    <li>Вы можете отключить интернет — лаунчер продолжит работать локально (кроме авто-обновлений и Modrinth).</li>
+    <li>Вы можете удалить локальные настройки/логи в любой момент.</li>
+  </ul>
+
+  <h2>7. Дети</h2>
+  <p>Сервис не предназначен для детей младше 13 лет. Мы не собираем данные несовершеннолетних осознанно.</p>
+
+  <h2>8. Изменения</h2>
+  <p>Мы можем обновлять эту политику. Актуальная версия всегда доступна на этой странице.</p>
+
+  <h2>9. Контакты</h2>
+  <p>По вопросам конфиденциальности: TikTok <code>@cet0687</code> / <code>@relax.laucher</code>, GitHub Issues в репозитории проекта.</p>
+
+  <footer>
+    <div>© 2026 Relax Launcher. Не является официальным продуктом Mojang.</div>
+    <div>
+      <a href="index.html">Главная</a>
+      <a href="support.html">Поддержка</a>
+      <a href="https://github.com/veer47194-design/relax-launcher" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
 </div>
 </body>
 </html>
