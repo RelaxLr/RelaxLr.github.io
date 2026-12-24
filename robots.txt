@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://relaxlr.github.io/sitemap.xml
